@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform MSN Business V5.2.3 (Rev37 — National & International Standards)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Battambang:wght@400;700&family=Moul&family=Noto+Sans+KR:wght@400;700&family=Noto+Sans+SC:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --msn-gold: #D97706; --msn-navy: #0F172A; --msn-emerald: #059669; }
+    body { font-family: 'Battambang', 'Plus Jakarta Sans', 'Noto Sans KR', 'Noto Sans SC', sans-serif; background-color: #f8fafc; color: #0f172a; }
+    .font-moul { font-family: 'Moul', serif; }
+    .card-shadow { box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08), 0 4px 12px -2px rgba(15, 23, 42, 0.04); }
+    .tab-btn { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+    .tab-btn.active { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #fbbf24; border-color: #f59e0b; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2); }
+    .org-line-v { width: 2px; background: linear-gradient(to bottom, #d97706, #0f172a); margin: 0 auto; }
+    @keyframes pulseGlow { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4); } 50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0); } }
+    .coin-badge { animation: pulseGlow 2.5s infinite; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      .print-area { box-shadow: none !important; border: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP OFFICIAL HEADER -->
+  <header class="bg-slate-950 text-white border-b-4 border-amber-500 sticky top-0 z-50 no-print">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-yellow-600 flex items-center justify-center text-slate-950 font-black text-xl shadow-lg border border-amber-200">
+          MSN
+        </div>
+        <div>
+          <h1 class="font-moul text-amber-400 text-sm md:text-base tracking-wide">ក្រុមហ៊ុន មហាសិរីណេតវើក (អឹមអេសអិន) ឯ.ក</h1>
+          <p class="text-[11px] text-slate-300 font-semibold">MAHASEREY NETWORK (MSN) CO., LTD. • V5.2.3 Rev37 • ISO 9001 &amp; ISO/IEC 27001</p>
+        </div>
+      </div>
+
+      <!-- HOTLINES & 4-LANGUAGE SWITCHER -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="hidden xl:flex items-center gap-2 bg-slate-900 border border-slate-700 px-3 py-1.5 rounded-xl text-xs">
+          <span class="text-amber-400 font-bold">📞 ផ្លូវការ MSN៖</span>
+          <span class="font-bold text-white">0883 683 999 / 0883 689 689</span>
+          <span class="text-slate-500">|</span>
+          <span class="text-emerald-400 font-bold">អគ្គនាយក៖ 096 352 6656</span>
+        </div>
+
+        <!-- 4-Language Switcher -->
+        <div class="flex items-center bg-slate-900 border border-slate-700 rounded-xl p-1 gap-1" role="group" aria-label="Language Switcher">
+          <button onclick="setGlobalLanguage('km')" id="lang-btn-km" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950">🇰🇭 ខ្មែរ</button>
+          <button onclick="setGlobalLanguage('en')" id="lang-btn-en" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">🇺🇸 EN</button>
+          <button onclick="setGlobalLanguage('ko')" id="lang-btn-ko" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">🇰🇷 한국어</button>
+          <button onclick="setGlobalLanguage('zh')" id="lang-btn-zh" class="lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800">🇨🇳 中文</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE SHARE VALUATION, INTELLECTUAL CAPITAL PARITY & AUTO MSN-COINS BAR -->
+    <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border-t border-slate-800 px-4 py-2">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 bg-amber-500/15 border border-amber-400/40 text-amber-300 px-2.5 py-1 rounded-lg font-bold">
+            📈 <span data-i18n="sharePriceLabel">តម្លៃភាគហ៊ុន MSN៖</span>
+            <span id="liveSharePrice" class="text-white font-extrabold text-sm">$20.00</span> / <span data-i18n="perShare">ហ៊ុន</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 px-2.5 py-1 rounded-lg font-bold">
+            🏛️ <span data-i18n="totalValuationLabel">ទ្រព្យសម្បត្តិសរុប MSN (២លានហ៊ុន)៖</span>
+            <span id="liveTotalValuation" class="text-white font-extrabold text-sm">$40,000,000.00</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 bg-purple-500/15 border border-purple-400/40 text-purple-200 px-2.5 py-1 rounded-lg font-bold">
+            🧠 <span data-i18n="founderParityLabel">ធនធានបញ្ញាអគ្គស្ថាបនិក (៦៥% ជានិច្ច)៖</span>
+            <span id="liveFounderCapital" class="text-amber-300 font-extrabold">$26,000,000.00</span>
+          </span>
+        </div>
+
+        <!-- Active Member Live MSN-Coins Wallet Pill -->
+        <div class="flex items-center gap-2">
+          <div class="coin-badge inline-flex items-center gap-1.5 bg-amber-500 text-slate-950 px-3 py-1 rounded-full font-extrabold shadow">
+            🪙 <span id="headerActiveMemberName">សមាជិកគំរូ MSN</span>:
+            <span id="headerMemberCoins">100</span> MSN-Coins
+          </div>
+          <button onclick="openOfficialShareModal()" class="bg-sky-600 hover:bg-sky-500 text-white px-2.5 py-1 rounded-lg font-bold transition">
+            🔗 ចែករំលែក Link ផ្លូវការ
+          </button>
+          <button onclick="switchTab(5)" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2.5 py-1 rounded-lg font-bold transition">
+            +100 / +10 Coins 🎁
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- OFFICIAL SHAREABLE INVITE LINK MODAL (TELEGRAM / WHATSAPP / MESSENGER / SOCIAL POST) -->
+  <div id="officialShareModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 p-4 no-print">
+    <div class="bg-white border-2 border-amber-400 rounded-3xl max-w-xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-5 flex items-center justify-between border-b border-amber-500/40">
+        <div>
+          <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">OFFICIAL INVITE &amp; REGISTRATION LINK</span>
+          <h3 class="text-base font-extrabold text-amber-400 mt-1">🔗 Link ផ្លូវការសម្រាប់ចម្លងផ្ញើ &amp; Post លើបណ្ដាញសង្គម</h3>
+        </div>
+        <button onclick="closeOfficialShareModal()" class="text-slate-300 hover:text-white text-lg font-bold px-2">✕</button>
+      </div>
+
+      <div class="p-5 space-y-4 text-xs">
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">ជ្រើសរើសគណនីម្ចាស់ Link ណែនាំ (ទទួលបាន +10 MSN-Coins / ១ នាក់)៖</label>
+          <select id="shareReferrerSelect" onchange="updateOfficialInviteLink()" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold bg-slate-50"></select>
+        </div>
+
+        <div>
+          <label class="block font-bold text-slate-800 mb-1">តំណភ្ជាប់ផ្លូវការណ៍ (Official Direct Registration URL)៖</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="officialInviteUrlInput" readonly class="flex-1 bg-amber-50 border-2 border-amber-400 rounded-xl px-3 py-2.5 font-mono font-bold text-slate-900 text-xs select-all" />
+            <button onclick="copyOfficialLink('url')" class="bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap shadow">
+              📋 ចម្លង Link
+            </button>
+          </div>
+          <p class="text-[11px] text-emerald-700 font-semibold mt-1">
+            ✓ ពេលអ្នកដទៃចុច Link នេះ ប្រព័ន្ធនឹងបើកទម្រង់ចុះឈ្មោះដោយស្វ័យប្រវត្តិ ផ្ដល់ +100 MSN-Coins ជូនអ្នកចុះឈ្មោះថ្មី និង +10 MSN-Coins ជូនម្ចាស់ Link ភ្លាមៗ!
+          </p>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="font-bold text-slate-800">ខ្លឹមសារផ្សព្វផ្សាយផ្លូវការសម្រាប់ Post / ផ្ញើចូល Group៖</label>
+            <button onclick="copyOfficialLink('post')" class="text-indigo-700 hover:underline font-extrabold">📋 ចម្លងអត្ថបទ + Link</button>
+          </div>
+          <textarea id="officialSocialPostText" rows="5" class="w-full border border-slate-300 rounded-xl p-3 text-xs text-slate-800 bg-slate-50 leading-relaxed"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+          <button onclick="shareToSocial('telegram')" class="bg-sky-500 hover:bg-sky-600 text-white font-extrabold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow">
+            ✈️ Telegram
+          </button>
+          <button onclick="shareToSocial('whatsapp')" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow">
+            💬 WhatsApp
+          </button>
+          <button onclick="shareToSocial('messenger')" class="bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow">
+            ⚡ Messenger
+          </button>
+          <button onclick="shareToSocial('facebook')" class="bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 shadow">
+            📘 Facebook Post
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS (7 CORE MODULES) -->
+  <nav class="bg-white border-b border-slate-200 sticky top-[104px] z-40 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex overflow-x-auto gap-1.5">
+      <button onclick="switchTab(1)" id="tab-btn-1" class="tab-btn active whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>🏛️</span> <span data-i18n="tab1">១. អភិបាលកិច្ច &amp; ដ្យាក្រាមផ្លូវការ</span>
+      </button>
+      <button onclick="switchTab(2)" id="tab-btn-2" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>💎</span> <span data-i18n="tab2">២. តម្លៃចូលរួម ៥ ផ្នែក &amp; ភាគីទាំង ៤</span>
+      </button>
+      <button onclick="switchTab(3)" id="tab-btn-3" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>🛒</span> <span data-i18n="tab3">៣. MSN Marketplace (ទំនិញរាប់លាន)</span>
+      </button>
+      <button onclick="switchTab(4)" id="tab-btn-4" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>📊</span> <span data-i18n="tab4">៤. វាយតម្លៃ KPIs &amp; ឡើងតំណែង</span>
+      </button>
+      <button onclick="switchTab(5)" id="tab-btn-5" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>🪙</span> <span data-i18n="tab5">៥. ចុះឈ្មោះ &amp; ប្រព័ន្ធ MSN-Coins (+100 / +10)</span>
+      </button>
+      <button onclick="switchTab(6)" id="tab-btn-6" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>🚨</span> <span data-i18n="tab6">៦. ក្រុមប្រឹក្សាភិបាល &amp; ព្រមានស្វ័យប្រវត្តិ</span>
+      </button>
+      <button onclick="switchTab(7)" id="tab-btn-7" class="tab-btn whitespace-nowrap px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold flex items-center gap-1.5">
+        <span>📘</span> <span data-i18n="tab7">៧. SOP &amp; JD ទាំង ២០ តួនាទី (៤ ភាសា)</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- TOAST NOTIFICATION BANNER -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-md bg-slate-900 text-white border-l-4 border-amber-400 px-4 py-3 rounded-xl shadow-2xl text-xs">
+    <div class="flex items-start justify-between gap-3">
+      <div>
+        <p id="toastTitle" class="font-bold text-amber-400 text-sm mb-0.5">ប្រព័ន្ធជូនដំណឹង MSN</p>
+        <p id="toastMessage" class="text-slate-200 leading-relaxed"></p>
+      </div>
+      <button onclick="hideToast()" class="text-slate-400 hover:text-white font-bold">✕</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: GOVERNANCE, 65% INTELLECTUAL CAPITAL & OFFICIAL ORG CHART      -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-1" class="space-y-6">
+      <!-- Anti-Dilution 65% Intellectual Capital & Cash Parity Simulator -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white rounded-3xl p-6 card-shadow border border-amber-500/30 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-700 pb-4">
+          <div>
+            <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-3 py-1 rounded-full text-xs font-bold">
+              ⚖️ មាត្រាការពារធនធានបញ្ញា ៦៥% ជានិច្ច (Anti-Dilution 65% Parity Engine)
+            </span>
+            <h2 class="text-lg md:text-xl font-extrabold mt-2 text-white">
+              ការគណនាស្វ័យប្រវត្តិ៖ ធនធានបញ្ញាអគ្គស្ថាបនិក (៦៥%) + មូលធនវិនិយោគសាច់ប្រាក់ (៣៥%)
+            </h2>
+            <p class="text-xs text-slate-300 mt-1">
+              មូលធនភាគហ៊ុនសរុប <b>២,០០០,០០០ ភាគហ៊ុន</b> ($20.00/ហ៊ុនដំបូង)។ រាល់ពេលភាគហ៊ុនិកវិនិយោគសាច់ប្រាក់បន្ថែម ទំហំធនធានបញ្ញារបស់អគ្គស្ថាបនិក <b>លោក មេណ្ឌក៏ មុនី</b> ក៏កើនឡើងស្មើសមាមាត្រ <b>៦៥% ជានិច្ច</b>។
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="simulateKimChangGillInvestment()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow-lg transition">
+              ⚡ សាកល្បងករណីលោក KIM CHANG GILL វិនិយោគ $50,000,000
+            </button>
+            <button onclick="resetValuationDemo()" class="bg-slate-700 hover:bg-slate-600 text-white font-bold px-3 py-2.5 rounded-xl text-xs transition">
+              🔄 កំណត់ឡើងវិញ ($20/ហ៊ុន)
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-4">
+          <div class="bg-slate-950/60 border border-slate-700 p-4 rounded-2xl">
+            <p class="text-xs text-slate-400">ចំនួនភាគហ៊ុនសរុប (Total Shares)</p>
+            <p class="text-xl font-black text-white mt-1">2,000,000 <span class="text-xs font-normal text-amber-400">ហ៊ុន</span></p>
+            <p class="text-[11px] text-emerald-400 mt-1">អគ្គស្ថាបនិក ៦៥% = 1,300,000 ហ៊ុន</p>
+          </div>
+          <div class="bg-slate-950/60 border border-slate-700 p-4 rounded-2xl">
+            <p class="text-xs text-slate-400">មូលធនសាច់ប្រាក់វិនិយោគបន្ថែម</p>
+            <p id="cardCashInvested" class="text-xl font-black text-cyan-400 mt-1">$0.00</p>
+            <p class="text-[11px] text-slate-400 mt-1">កញ្ចប់ភាគហ៊ុនិក &amp; សាធារណៈ (៣៥%)</p>
+          </div>
+          <div class="bg-slate-950/60 border border-amber-500/40 p-4 rounded-2xl">
+            <p class="text-xs text-amber-300">ធនធានបញ្ញាអគ្គស្ថាបនិក (៦៥% ជានិច្ច)</p>
+            <p id="cardFounderIntellectual" class="text-xl font-black text-amber-400 mt-1">$26,000,000.00</p>
+            <p class="text-[11px] text-amber-200/80 mt-1">កើនឡើងស្វ័យប្រវត្តិរក្សា ៦៥%</p>
+          </div>
+          <div class="bg-slate-950/60 border border-emerald-500/40 p-4 rounded-2xl">
+            <p class="text-xs text-emerald-300">តម្លៃភាគហ៊ុនបច្ចុប្បន្ន / ហ៊ុន</p>
+            <p id="cardSharePrice" class="text-xl font-black text-emerald-400 mt-1">$20.00</p>
+            <p id="cardEconomicBonus" class="text-[11px] text-emerald-200/80 mt-1">កំណើនសេដ្ឋកិច្ចសកម្មភាព៖ +$0.00</p>
+          </div>
+        </div>
+
+        <!-- Custom Cash Investment Input -->
+        <div class="mt-4 pt-4 border-t border-slate-700/80 flex flex-wrap items-center gap-3">
+          <input type="text" id="investorNameInput" placeholder="ឈ្មោះភាគហ៊ុនិកវិនិយោគ (ឧ. KIM CHANG GILL)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white flex-1 min-w-[200px]" />
+          <input type="number" id="investorAmountInput" placeholder="ចំនួនទឹកប្រាក់វិនិយោគ USD (ឧ. 50000000)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white w-64" />
+          <button onclick="handleCustomCashInvestment()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-4 py-2 rounded-xl text-xs">
+            + កត់ត្រាវិនិយោគ &amp; គណនា ៦៥% ស្វ័យប្រវត្តិ
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-LANGUAGE GOVERNANCE CHARTER & "បាទ / ចា៎ស" PLEDGE -->
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200 no-print">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">Official Corporate Governance Charter</span>
+            <h2 class="text-lg font-extrabold text-slate-900">
+              អភិបាលកិច្ចផ្លូវការ៖ គោលដៅ គោលនយោបាយគ្រប់គ្រង លក្ខន្តិកៈ និងបទបញ្ជាផ្ទៃក្នុង
+            </h2>
+          </div>
+          <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">
+            ✅ អ្នកប្ដេជ្ញាគោរពអនុវត្ត៖ <span id="pledgeCountDisplay">1,248</span> រូប
+          </span>
+        </div>
+
+        <div id="governanceContentBox" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 text-xs leading-relaxed">
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5">១. ចក្ខុវិស័យ បេសកកម្ម និងគោលដៅយុទ្ធសាស្ត្រ</h3>
+            <p class="text-slate-700">កសាងប្រព័ន្ធអេកូឡូស៊ីសេដ្ឋកិច្ចឌីជីថល និងពាណិជ្ជកម្មប្រជាជនដ៏រឹងមាំ តភ្ជាប់ធនធានមនុស្សទាំង ៥ ប្រភេទ និងភាគីទាំង ៤ ទូទាំង ២៥ រាជធានី-ខេត្ត និងអន្តរជាតិ ដើម្បីបង្កើតតម្លៃសេដ្ឋកិច្ចពិតប្រាកដ និងលើកកម្ពស់ជីវភាពសមាជិកគ្រប់រូប។</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5">២. គោលនយោបាយគ្រប់គ្រង និងដឹកនាំ</h3>
+            <p class="text-slate-700">អនុវត្តតាមឋានានុក្រម ៥ ស្រទាប់ប្រកបដោយតម្លាភាព គណនេយ្យភាព និងវាយតម្លៃលទ្ធផលការងារតាមប្រព័ន្ធ KPIs។ <b>លោក មេណ្ឌក៏ មុនី</b> ជាអគ្គស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល កាន់កាប់សិទ្ធិគ្រប់គ្រងភាគហ៊ុន ៦៥% ជានិច្ច និងឆន្ទានុសិទ្ធិពិសេស ១០០% លើការសម្រេចចិត្តយុទ្ធសាស្ត្រ។</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5">៣. លក្ខន្តិកៈក្រុមហ៊ុន &amp; មូលធនភាគហ៊ុន</h3>
+            <p class="text-slate-700">ក្រុមហ៊ុន មហាសិរីណេតវើក (អឹមអេសអិន) ឯ.ក មានមូលធនសរុប ២,០០០,០០០ ភាគហ៊ុន ($20.00/ហ៊ុនដំបូង)។ តម្លៃភាគហ៊ុនកើនឡើងដោយស្វ័យប្រវត្តិតាមរយៈការចូលរួម និងផលិតភាពសេដ្ឋកិច្ចពិតរបស់សមាជិក និងដៃគូអាជីវកម្ម។</p>
+          </div>
+          <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <h3 class="font-bold text-slate-900 text-sm mb-1.5">៤. បទបញ្ជាផ្ទៃក្នុង និងប្រព័ន្ធព្រមានស្វ័យប្រវត្តិ</h3>
+            <p class="text-slate-700">ហាមដាច់ខាតការរំលោភតួនាទី ការក្លែងបន្លំទិន្នន័យ ឬការដណ្ដើមផលប្រយោជន៍ផ្ទាល់ខ្លួន។ រាល់ការបំពាននឹងត្រូវប្រព័ន្ធចេញសញ្ញាព្រមានដោយស្វ័យប្រវត្តិទៅគណនីសាមីខ្លួន និងប្រធានក្រុមប្រឹក្សាភិបាលភ្លាមៗ។</p>
+          </div>
+        </div>
+
+        <!-- Mandatory "បាទ / ចា៎ស" Commitment Box -->
+        <div class="mt-4 bg-amber-50 border border-amber-300 rounded-2xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <span class="font-bold text-slate-900">តើលោក/លោកស្រីបានអាន និងយល់ព្រមគោរពអនុវត្តតាមលក្ខន្តិកៈ និងបទបញ្ជាផ្ទៃក្នុងនេះទេ?</span>
+            <label class="inline-flex items-center gap-1.5 font-bold text-emerald-800 cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-emerald-300">
+              <input type="radio" name="govConsent" value="បាទ" class="accent-emerald-600" /> បាទ (Yes - Male)
+            </label>
+            <label class="inline-flex items-center gap-1.5 font-bold text-emerald-800 cursor-pointer bg-white px-3 py-1.5 rounded-xl border border-emerald-300">
+              <input type="radio" name="govConsent" value="ចា៎ស" class="accent-emerald-600" /> ចា៎ស (Yes - Female)
+            </label>
+          </div>
+          <div class="flex items-center gap-2 w-full md:w-auto">
+            <input type="text" id="pledgeFullName" placeholder="បញ្ចូលឈ្មោះពេញរបស់អ្នក..." class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs flex-1" />
+            <button onclick="submitGovernancePledge()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold px-4 py-2 rounded-xl text-xs whitespace-nowrap">
+              ✍️ ឯកភាព និងប្ដេជ្ញាគោរពអនុវត្ត
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- OFFICIAL VISUAL HIERARCHICAL ORG CHART (5 TIERS) -->
+      <div class="bg-white rounded-3xl p-6 md:p-8 card-shadow border-2 border-slate-300 print-area">
+        <div class="flex justify-end mb-4 no-print">
+          <button onclick="window.print()" class="bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold px-4 py-2 rounded-xl text-xs flex items-center gap-2 shadow">
+            🖨️ បោះពុម្ពដ្យាក្រាមរចនាសម្ព័ន្ធផ្លូវការ (PDF / Print)
+          </button>
+        </div>
+
+        <div class="text-center border-b-2 border-amber-500 pb-5">
+          <p class="font-moul text-slate-900 text-sm md:text-base">ព្រះរាជាណាចក្រកម្ពុជា</p>
+          <p class="font-moul text-slate-800 text-xs md:text-sm mt-1">ជាតិ សាសនា ព្រះមហាក្សត្រ</p>
+          <div class="w-24 h-0.5 bg-amber-500 mx-auto my-2"></div>
+          <h2 class="font-moul text-amber-600 text-base md:text-xl mt-2">
+            ដ្យាក្រាមរចនាសម្ព័ន្ធគ្រប់គ្រង និងដឹកនាំផ្លូវការ
+          </h2>
+          <p class="font-bold text-slate-900 text-sm mt-1">ក្រុមហ៊ុន មហាសិរីណេតវើក (អឹមអេសអិន) ឯ.ក — MAHASEREY NETWORK (MSN) CO., LTD.</p>
+          <p class="text-xs text-slate-600 mt-1">ទំនាក់ទំនងផ្លូវការ៖ <b>0883 683 999 / 0883 689 689</b> • ការិយាល័យកណ្ដាល៖ រាជធានីភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា</p>
+        </div>
+
+        <!-- TIER 1 -->
+        <div class="mt-6">
+          <div class="text-center">
+            <span class="bg-slate-900 text-amber-400 text-xs font-extrabold px-4 py-1.5 rounded-full">
+              ថ្នាក់ទី ១៖ អគ្គស្ថាបនិក ក្រុមស្ថាបនិក សមាជិកកិត្តិយស និងភាគហ៊ុនិក
+            </span>
+          </div>
+
+          <div class="max-w-xl mx-auto mt-4 bg-gradient-to-br from-amber-50 via-yellow-50 to-amber-100 border-2 border-amber-500 rounded-2xl p-4 text-center shadow-md">
+            <span class="bg-amber-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full">អគ្គស្ថាបនិក &amp; ប្រធានក្រុមប្រឹក្សាភិបាល</span>
+            <h3 class="font-moul text-slate-900 text-base mt-2">លោក មេណ្ឌក៏ មុនី (MEND MONY)</h3>
+            <p class="text-xs font-bold text-amber-800 mt-1">ភាគហ៊ុនធនធានបញ្ញា ៦៥% ជានិច្ច (១,៣០០,០០០ ហ៊ុន) • ឆន្ទានុសិទ្ធិពិសេស ១០០%</p>
+            <p class="text-[11px] text-slate-600 mt-0.5">លេខទូរស័ព្ទអគ្គនាយក៖ 096 352 6656</p>
+          </div>
+
+          <div class="org-line-v h-6"></div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 max-w-4xl mx-auto">
+            <div class="bg-slate-50 border border-slate-300 rounded-xl p-3 text-center">
+              <p class="font-bold text-slate-900 text-xs">សហស្ថាបនិក &amp; សមាជិកស្ថាបនិក</p>
+              <p class="text-[11px] text-slate-600 mt-1">Co-Founders &amp; Founding Committee</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-300 rounded-xl p-3 text-center">
+              <p class="font-bold text-slate-900 text-xs">ក្រុមប្រឹក្សាសមាជិកកិត្តិយស</p>
+              <p class="text-[11px] text-slate-600 mt-1">Honorary Advisory Board</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-300 rounded-xl p-3 text-center">
+              <p class="font-bold text-slate-900 text-xs">គណៈកម្មាធិការភាគហ៊ុនិក (៣៥%)</p>
+              <p class="text-[11px] text-slate-600 mt-1">រួមមាន លោក គីម ចាងគីល (KIM CHANG GILL) និងភាគហ៊ុនិកជាតិ-អន្តរជាតិ</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="org-line-v h-8"></div>
+
+        <!-- TIER 2 -->
+        <div>
+          <div class="text-center mb-4">
+            <span class="bg-indigo-900 text-white text-xs font-extrabold px-4 py-1.5 rounded-full">
+              ថ្នាក់ទី ២៖ ក្រុមប្រឹក្សាភិបាល អគ្គលេខាធិការដ្ឋាន និងអគ្គនាយកដ្ឋានទាំង ៥ (១៥ នាយកដ្ឋានជំនាញ)
+            </span>
+          </div>
+
+          <div class="max-w-3xl mx-auto bg-indigo-50 border border-indigo-300 rounded-2xl p-3.5 text-center mb-4">
+            <p class="font-bold text-indigo-950 text-xs">អគ្គលេខាធិការដ្ឋានក្រុមប្រឹក្សាភិបាល (General Secretariat)</p>
+            <p class="text-[11px] text-indigo-800 mt-1">១. ការិយាល័យកិច្ចការក្រុមប្រឹក្សាភិបាល • ២. ការិយាល័យនីតិកម្ម និងអនុលោមភាព • ៣. ការិយាល័យពិធីការ និងទំនាក់ទំនងអន្តរជាតិ</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+            <div class="bg-white border-2 border-slate-300 rounded-2xl p-3 shadow-sm">
+              <span class="bg-slate-800 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded">អគ្គនាយកដ្ឋានទី ១</span>
+              <h4 class="font-bold text-slate-900 text-xs mt-1.5">រដ្ឋបាល ហិរញ្ញវត្ថុ និងទ្រព្យសម្បត្តិ</h4>
+              <p class="text-[11px] text-slate-500 mt-1">ប្រធានអគ្គនាយកដ្ឋាន (សមាជិកក្រុមប្រឹក្សាភិបាល)</p>
+              <ul class="text-[10px] text-slate-700 mt-2 space-y-1 border-t pt-1.5">
+                <li>• នាយកដ្ឋានរដ្ឋបាល និងបុគ្គលិក</li>
+                <li>• នាយកដ្ឋានហិរញ្ញវត្ថុ និងគណនេយ្យ</li>
+                <li>• នាយកដ្ឋានគ្រប់គ្រងទ្រព្យសម្បត្តិ &amp; ភាគហ៊ុន</li>
+              </ul>
+            </div>
+
+            <div class="bg-amber-50/70 border-2 border-amber-500 rounded-2xl p-3 shadow-sm">
+              <span class="bg-amber-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">អគ្គនាយកដ្ឋានទី ២</span>
+              <h4 class="font-bold text-slate-900 text-xs mt-1.5">អភិវឌ្ឍន៍អាជីវកម្ម ពាណិជ្ជកម្ម និងទីផ្សារ</h4>
+              <div class="bg-white border border-amber-300 rounded-lg p-1.5 mt-1.5">
+                <p class="font-extrabold text-slate-900 text-xs">លោក ខេ យេត (KHE YET)</p>
+                <p class="text-[10px] text-amber-700 font-bold">ប្រធានអគ្គនាយកដ្ឋាន (សមាជិកក្រុមប្រឹក្សាភិបាល)</p>
+              </div>
+              <ul class="text-[10px] text-slate-700 mt-2 space-y-1 border-t border-amber-200 pt-1.5">
+                <li>• នាយកដ្ឋានអភិវឌ្ឍន៍អាជីវកម្ម &amp; វិនិយោគ</li>
+                <li>• នាយកដ្ឋានពាណិជ្ជកម្ម MSN Marketplace</li>
+                <li>• នាយកដ្ឋានយុទ្ធសាស្ត្រទីផ្សារ និងលក់</li>
+              </ul>
+            </div>
+
+            <div class="bg-white border-2 border-slate-300 rounded-2xl p-3 shadow-sm">
+              <span class="bg-slate-800 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded">អគ្គនាយកដ្ឋានទី ៣</span>
+              <h4 class="font-bold text-slate-900 text-xs mt-1.5">បច្ចេកវិទ្យាឌីជីថល និងទិន្នន័យ</h4>
+              <p class="text-[11px] text-slate-500 mt-1">ប្រធានអគ្គនាយកដ្ឋាន (សមាជិកក្រុមប្រឹក្សាភិបាល)</p>
+              <ul class="text-[10px] text-slate-700 mt-2 space-y-1 border-t pt-1.5">
+                <li>• នាយកដ្ឋានអភិវឌ្ឍន៍ Platform &amp; AI</li>
+                <li>• នាយកដ្ឋានសន្តិសុខសាយប័រ &amp; e-KYC</li>
+                <li>• នាយកដ្ឋានគ្រប់គ្រងទិន្នន័យ &amp; MSN-Coins</li>
+              </ul>
+            </div>
+
+            <div class="bg-emerald-50/70 border-2 border-emerald-600 rounded-2xl p-3 shadow-sm">
+              <span class="bg-emerald-700 text-white text-[10px] font-bold px-2 py-0.5 rounded">អគ្គនាយកដ្ឋានទី ៤</span>
+              <h4 class="font-bold text-slate-900 text-xs mt-1.5">អភិវឌ្ឍន៍ធនធានមនុស្ស វិទ្យាស្ថានអប់រំ និងបណ្ដុះបណ្ដាល</h4>
+              <div class="bg-white border border-emerald-300 rounded-lg p-1.5 mt-1.5">
+                <p class="font-extrabold text-slate-900 text-xs">លោក ប៉ោង សោភ័ណ (POANG SOPHORN)</p>
+                <p class="text-[10px] text-emerald-700 font-bold">ប្រធានអគ្គនាយកដ្ឋាន (សមាជិកក្រុមប្រឹក្សាភិបាល)</p>
+              </div>
+              <ul class="text-[10px] text-slate-700 mt-2 space-y-1 border-t border-emerald-200 pt-1.5">
+                <li>• វិទ្យាស្ថានអប់រំ និងបណ្ដុះបណ្ដាល MSN</li>
+                <li>• នាយកដ្ឋានអភិវឌ្ឍន៍ធនធានមនុស្ស ៥ ផ្នែក</li>
+                <li>• នាយកដ្ឋានវាយតម្លៃគុណភាព និងវិញ្ញាបនបត្រ</li>
+              </ul>
+            </div>
+
+            <div class="bg-white border-2 border-slate-300 rounded-2xl p-3 shadow-sm">
+              <span class="bg-slate-800 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded">អគ្គនាយកដ្ឋានទី ៥</span>
+              <h4 class="font-bold text-slate-900 text-xs mt-1.5">កិច្ចការសហគមន៍ បណ្ដាញ ២៥ ខេត្ត-ក្រុង និងទំនាក់ទំនងសាធារណៈ</h4>
+              <p class="text-[11px] text-slate-500 mt-1">ប្រធានអគ្គនាយកដ្ឋាន (សមាជិកក្រុមប្រឹក្សាភិបាល)</p>
+              <ul class="text-[10px] text-slate-700 mt-2 space-y-1 border-t pt-1.5">
+                <li>• នាយកដ្ឋានសម្របសម្រួលសាខា ២៥ រាជធានី-ខេត្ត</li>
+                <li>• នាយកដ្ឋានអភិវឌ្ឍន៍សហគមន៍មូលដ្ឋាន</li>
+                <li>• នាយកដ្ឋានព័ត៌មាន និងទំនាក់ទំនងសាធារណៈ</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="org-line-v h-8"></div>
+
+        <!-- TIER 3, 4, 5 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-slate-900 text-white rounded-2xl p-4">
+            <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">ថ្នាក់ទី ៣៖ គណៈកម្មាធិការប្រតិបត្តិ</span>
+            <h4 class="font-bold text-sm text-amber-300 mt-2">អគ្គនាយកប្រតិបត្តិ (CEO) &amp; នាយកប្រតិបត្តិ (COO)</h4>
+            <p class="text-xs text-slate-300 mt-1">ដឹកនាំការិយាល័យប្រតិបត្តិជំនាញទាំង ៥ ផ្នែក គ្រប់គ្រងលំហូរការងារប្រចាំថ្ងៃ និងសម្រេចគោលដៅ KPIs ប្រចាំខែ-ត្រីមាស-ឆ្នាំ។</p>
+          </div>
+          <div class="bg-slate-800 text-white rounded-2xl p-4">
+            <span class="bg-cyan-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">ថ្នាក់ទី ៤៖ សាខា ២៥ រាជធានី-ខេត្ត</span>
+            <h4 class="font-bold text-sm text-cyan-300 mt-2">នាយកតំណាងសាខាទាំង ២៥ រាជធានី-ខេត្ត</h4>
+            <p class="text-xs text-slate-300 mt-1">គ្រប់គ្រងការិយាល័យរដ្ឋបាល-ហិរញ្ញវត្ថុខេត្ត ការិយាល័យឃ្លាំងស្តុក Marketplace ខេត្ត និងការបណ្ដុះបណ្ដាលសមាជិកតាមខេត្ត។</p>
+          </div>
+          <div class="bg-slate-800 text-white rounded-2xl p-4">
+            <span class="bg-emerald-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">ថ្នាក់ទី ៥៖ ក្រុង/ស្រុក/ខណ្ឌ &amp; សហគមន៍</span>
+            <h4 class="font-bold text-sm text-emerald-300 mt-2">ការិយាល័យស្រុក/ខណ្ឌ &amp; គណៈកម្មការឃុំ/សង្កាត់/ភូមិ</h4>
+            <p class="text-xs text-slate-300 mt-1">សម្របសម្រួលម្ចាស់តូប កសិករ សិប្បករ អ្នកផ្គត់ផ្គង់ និងសមាជិកអ្នកប្រើប្រាស់នៅតាមសហគមន៍មូលដ្ឋានផ្ទាល់។</p>
+          </div>
+        </div>
+
+        <!-- Official Stamp & Signature Block -->
+        <div class="mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-6 text-xs">
+          <div class="text-slate-600">
+            <p class="font-bold text-slate-900">កំណត់សម្គាល់ផ្លូវការ៖</p>
+            <p>ឯកសារនេះត្រូវបានអនុម័ត និងដាក់ឱ្យប្រើប្រាស់ជាផ្លូវការលើប្រព័ន្ធ Platform MSN Business។</p>
+          </div>
+          <div class="text-center">
+            <p class="text-slate-700">រាជធានីភ្នំពេញ, ថ្ងៃទី ១៤ ខែ ធ្នូ ឆ្នាំ ២០២៦</p>
+            <p class="font-moul text-slate-900 text-xs mt-1">អគ្គស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល</p>
+            <div class="w-36 h-16 mx-auto my-2 border-2 border-dashed border-amber-500 rounded-xl flex items-center justify-center text-amber-600 font-bold text-[11px]">
+              [ត្រា &amp; ហត្ថលេខាផ្លូវការ MSN]
+            </div>
+            <p class="font-moul text-slate-900 text-sm">មេណ្ឌក៏ មុនី (MEND MONY)</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: 5 HUMAN RESOURCE PILLARS & 4 STAKEHOLDER QUADRANTS             -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-2" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-900">💎 ការចូលរួមរបស់ធនធានមនុស្សទាំង ៥ ប្រភេទ (បង្កើតតម្លៃសេដ្ឋកិច្ច &amp; កំណើនភាគហ៊ុន)</h2>
+        <p class="text-xs text-slate-600 mt-1">រាល់ការចូលរួមអនុវត្តជាក់ស្ដែងពីធនធានមនុស្សទាំង ៥ ផ្នែក នឹងត្រូវគណនាបង្កើនទ្រព្យសម្បត្តិសរុប និងតម្លៃភាគហ៊ុន MSN ដោយស្វ័យប្រវត្តិ។</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 mt-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">⏱️</span>
+              <h3 class="font-bold text-slate-900 text-xs mt-2">១. អ្នកមានពលកម្ម និងពេលវេលា</h3>
+              <p class="text-[11px] text-slate-600 mt-1">ចូលរួមប្រតិបត្តិការទីផ្សារ ដឹកជញ្ជូន ផ្សព្វផ្សាយ និងកសាងបណ្ដាញសហគមន៍។</p>
+            </div>
+            <button onclick="recordEconomicActivity('ពលកម្ម និងពេលវេលា', 25000)" class="mt-3 w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2 rounded-xl text-xs">
+              + កត់ត្រាសកម្មភាព (+$25,000)
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">🎓</span>
+              <h3 class="font-bold text-slate-900 text-xs mt-2">២. អ្នកមានចំណេះដឹង និងជំនាញ</h3>
+              <p class="text-[11px] text-slate-600 mt-1">បណ្ដុះបណ្ដាល បច្ចេកវិទ្យា គ្រប់គ្រង គណនេយ្យ ច្បាប់ និងប្រឹក្សាយុទ្ធសាស្ត្រ។</p>
+            </div>
+            <button onclick="recordEconomicActivity('ចំណេះដឹង និងជំនាញ', 40000)" class="mt-3 w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2 rounded-xl text-xs">
+              + កត់ត្រាសកម្មភាព (+$40,000)
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">💰</span>
+              <h3 class="font-bold text-slate-900 text-xs mt-2">៣. អ្នកមានទ្រព្យសម្បត្តិ និងហិរញ្ញវត្ថុ</h3>
+              <p class="text-[11px] text-slate-600 mt-1">វិនិយោគមូលធន ទីតាំងការិយាល័យ ឃ្លាំងស្តុក និងមធ្យោបាយគាំទ្រគម្រោង។</p>
+            </div>
+            <button onclick="recordEconomicActivity('ទ្រព្យសម្បត្តិ និងហិរញ្ញវត្ថុ', 100000)" class="mt-3 w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2 rounded-xl text-xs">
+              + កត់ត្រាសកម្មភាព (+$100,000)
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">🌐</span>
+              <h3 class="font-bold text-slate-900 text-xs mt-2">៤. អ្នកមានបណ្ដាញទំនាក់ទំនង</h3>
+              <p class="text-[11px] text-slate-600 mt-1">តភ្ជាប់ដៃគូពាណិជ្ជកម្ម វិនិយោគិនជាតិ-អន្តរជាតិ និងកម្លាំងមហាជន។</p>
+            </div>
+            <button onclick="recordEconomicActivity('បណ្ដាញទំនាក់ទំនង', 50000)" class="mt-3 w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2 rounded-xl text-xs">
+              + កត់ត្រាសកម្មភាព (+$50,000)
+            </button>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between">
+            <div>
+              <span class="text-2xl">🏪</span>
+              <h3 class="font-bold text-slate-900 text-xs mt-2">៥. ម្ចាស់តូប &amp; អាជីវកម្មតូច-ធំ</h3>
+              <p class="text-[11px] text-slate-600 mt-1">ដាក់បញ្ចូលផលិតផល សេវាកម្ម និងទំនិញពិតប្រាកដចូលក្នុង MSN Marketplace។</p>
+            </div>
+            <button onclick="recordEconomicActivity('ម្ចាស់តូប និងអាជីវកម្ម', 75000)" class="mt-3 w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-bold py-2 rounded-xl text-xs">
+              + កត់ត្រាសកម្មភាព (+$75,000)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 STAKEHOLDER QUADRANTS -->
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+        <h2 class="text-lg font-extrabold text-slate-900">🤝 កំណើនចូលរួមពីភាគីពាក់ព័ន្ធទាំង ៤ (4 Stakeholder Quadrants)</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-4 text-xs">
+          <div class="bg-amber-50 border border-amber-200 p-4 rounded-2xl">
+            <h3 class="font-extrabold text-amber-900">១. ភាគីយើង (Our Party)</h3>
+            <p class="text-slate-700 mt-1">ចំនួនសមាជិក + អ្នកប្រើប្រាស់ + កម្លាំងបណ្ដាញទូទាំងប្រទេស និងក្រៅប្រទេស។</p>
+            <button onclick="recordEconomicActivity('ភាគីយើង (កម្លាំងបណ្ដាញសមាជិក)', 60000)" class="mt-3 bg-amber-600 text-white font-bold px-3 py-1.5 rounded-lg">
+              + កត់ត្រាកំណើនភាគីយើង
+            </button>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl">
+            <h3 class="font-extrabold text-emerald-900">២. ភាគីធីម (Team / Private &amp; CSOs)</h3>
+            <p class="text-slate-700 mt-1">អង្គភាពអាជីវកម្ម វិស័យឯកជន សហគមន៍ សហគ្រាស និងអង្គការសង្គមស៊ីវិលគ្រប់វិស័យ។</p>
+            <button onclick="recordEconomicActivity('ភាគីធីម (សហគ្រាស &amp; វិស័យឯកជន)', 80000)" class="mt-3 bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg">
+              + កត់ត្រាកំណើនភាគីធីម
+            </button>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 p-4 rounded-2xl">
+            <h3 class="font-extrabold text-indigo-900">៣. ភាគីប្រព័ន្ធ (System &amp; Tech)</h3>
+            <p class="text-slate-700 mt-1">ការបណ្ដុះបណ្ដាលអភិវឌ្ឍន៍ធនធានមនុស្ស វិទ្យាស្ថាន និងហេដ្ឋារចនាសម្ព័ន្ធបច្ចេកវិទ្យា។</p>
+            <button onclick="recordEconomicActivity('ភាគីប្រព័ន្ធ (បច្ចេកវិទ្យា &amp; បណ្ដុះបណ្ដាល)', 70000)" class="mt-3 bg-indigo-600 text-white font-bold px-3 py-1.5 rounded-lg">
+              + កត់ត្រាកំណើនភាគីប្រព័ន្ធ
+            </button>
+          </div>
+          <div class="bg-cyan-50 border border-cyan-200 p-4 rounded-2xl">
+            <h3 class="font-extrabold text-cyan-900">៤. ភាគីរដ្ឋាភិបាល (Government)</h3>
+            <p class="text-slate-700 mt-1">ការគាំទ្រផ្នែកច្បាប់ គោលនយោបាយ បច្ចេកទេស និងហិរញ្ញប្បទានអភិវឌ្ឍន៍។</p>
+            <button onclick="recordEconomicActivity('ភាគីរដ្ឋាភិបាល (ការគាំទ្រស្ថាប័ន)', 90000)" class="mt-3 bg-cyan-700 text-white font-bold px-3 py-1.5 rounded-lg">
+              + កត់ត្រាការគាំទ្ររដ្ឋាភិបាល
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: SCALABLE MULTI-MILLION SKU & MERCHANT MARKETPLACE              -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-3" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+          <div>
+            <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-xs font-bold">Global Multi-Million SKU &amp; Self-Service Merchant Engine</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-1">🛒 MSN Marketplaces — ទីផ្សារទំនិញរាប់លាន ប្រព័ន្ធផុសទំនិញដោយខ្លួនឯង &amp; ការបញ្ជារទិញ Admin ធំ</h2>
+            <p class="text-xs text-slate-600 mt-0.5">អ្នកផ្គត់ផ្គង់ រោងចក្រ សហគ្រាស សិប្បកម្ម និងម្ចាស់តូបលក់រាយ អាចផុសរូបភាព តម្លៃ និងគ្រប់គ្រងស្តុកដោយខ្លួនឯង លោតចូលទីផ្សារសាធារណៈស្វ័យប្រវត្តិ។</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button onclick="switchMpSubView('public')" id="mpSubBtn-public" class="bg-slate-900 text-amber-400 font-bold px-3.5 py-2 rounded-xl text-xs shadow">
+              🛍️ ទីផ្សារសាធារណៈ (Public Market)
+            </button>
+            <button onclick="switchMpSubView('supplier')" id="mpSubBtn-supplier" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow">
+              🏭 ផុសទំនិញ &amp; គ្រប់គ្រងស្តុក (Supplier/Stall)
+            </button>
+            <button onclick="switchMpSubView('admin')" id="mpSubBtn-admin" class="bg-indigo-700 hover:bg-indigo-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow relative">
+              🛡️ Admin ធំ &amp; បញ្ជាទិញ (<span id="adminPendingBadge">1</span>)
+            </button>
+            <button onclick="scaleMillionSkus()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold px-3 py-2 rounded-xl text-xs">
+              🚀 +250K SKUs
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mt-4">
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <p class="text-[11px] text-slate-500">មុខទំនិញសរុប (Total SKUs)</p>
+            <p id="mpTotalSkus" class="text-lg font-black text-slate-900 mt-0.5">1,250,000</p>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
+            <p class="text-[11px] text-slate-500">អ្នកផ្គត់ផ្គង់ &amp; ម្ចាស់តូប</p>
+            <p id="mpTotalMerchants" class="text-lg font-black text-emerald-600 mt-0.5">18,450</p>
+          </div>
+          <div class="bg-amber-50 p-3.5 rounded-2xl border border-amber-200">
+            <p class="text-[11px] text-amber-800 font-bold">🏛️ ប្រាក់ទូទាត់ចូលគណនីក្រុមហ៊ុន MSN</p>
+            <p id="mpCompanyAccountBalance" class="text-lg font-black text-amber-700 mt-0.5">$14,850,000.00</p>
+          </div>
+          <div class="bg-emerald-50 p-3.5 rounded-2xl border border-emerald-200">
+            <p class="text-[11px] text-emerald-800 font-bold">🏭 ទូទាត់ថ្លៃដើមជូនអ្នកផ្គត់ផ្គង់ភ្លាមៗ</p>
+            <p id="mpSupplierSettledTotal" class="text-lg font-black text-emerald-700 mt-0.5">$11,880,000.00</p>
+          </div>
+          <div class="bg-indigo-50 p-3.5 rounded-2xl border border-indigo-200">
+            <p class="text-[11px] text-indigo-800 font-bold">📦 ការបញ្ជាទិញរង់ចាំ Admin ទម្លាក់ទីតាំង</p>
+            <p id="mpPendingOrdersCount" class="text-lg font-black text-indigo-700 mt-0.5">1 វិក្កយបត្រ</p>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 1: PUBLIC MARKETPLACE -->
+        <div id="mp-view-public" class="mt-5 space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <input type="text" id="mpSearchInput" oninput="renderMarketplace()" placeholder="🔍 ស្វែងរកតាមឈ្មោះទំនិញ ម្ចាស់ហាង/រោងចក្រ ឬ SKU..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs" />
+            <select id="mpProvinceFilter" onchange="renderMarketplace()" class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs">
+              <option value="ALL">📍 គ្រប់ ២៥ រាជធានី-ខេត្ត</option>
+              <option value="ភ្នំពេញ">រាជធានីភ្នំពេញ</option>
+              <option value="សៀមរាប">ខេត្តសៀមរាប</option>
+              <option value="បាត់ដំបង">ខេត្តបាត់ដំបង</option>
+              <option value="កំពង់ចាម">ខេត្តកំពង់ចាម</option>
+              <option value="ព្រះសីហនុ">ខេត្តព្រះសីហនុ</option>
+              <option value="កណ្ដាល">ខេត្តកណ្ដាល</option>
+              <option value="កំពត">ខេត្តកំពត</option>
+            </select>
+            <select id="mpCategoryFilter" onchange="renderMarketplace()" class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs">
+              <option value="ALL">📦 គ្រប់វិស័យអាជីវកម្ម</option>
+              <option value="កសិផល &amp; អាហារ">កសិផល &amp; អាហារ</option>
+              <option value="ឧស្សាហកម្ម &amp; រោងចក្រ">ឧស្សាហកម្ម &amp; រោងចក្រ</option>
+              <option value="សិប្បកម្ម &amp; ផលិតផលខ្មែរ">សិប្បកម្ម &amp; ផលិតផលខ្មែរ</option>
+              <option value="បច្ចេកវិទ្យា &amp; អេឡិចត្រូនិក">បច្ចេកវិទ្យា &amp; អេឡិចត្រូនិក</option>
+              <option value="សុខភាព &amp; សម្រស់">សុខភាព &amp; សម្រស់</option>
+              <option value="សំណង់ &amp; អចលនទ្រព្យ">សំណង់ &amp; អចលនទ្រព្យ</option>
+            </select>
+          </div>
+
+          <div id="marketplaceGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+
+        <!-- SUB-VIEW 2: SELF-SERVICE SUPPLIER & RETAIL STALL PORTAL -->
+        <div id="mp-view-supplier" class="hidden mt-5 space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 bg-slate-50 border border-slate-200 rounded-2xl p-5">
+              <h3 class="text-sm font-extrabold text-slate-900 border-b border-slate-200 pb-2.5">
+                🏭 ផុសរូបភាពទំនិញ និងតម្លៃដោយខ្លួនឯង (លោតចូលទីផ្សារសាធារណៈស្វ័យប្រវត្តិ)
+              </h3>
+              <form onsubmit="handleSupplierPublishProduct(event)" class="space-y-3 mt-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">ប្រភេទដៃគូអ្នកផ្គត់ផ្គង់ *</label>
+                    <select id="supPartnerType" class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2">
+                      <option value="ម្ចាស់រោងចក្រ (Factory)">ម្ចាស់រោងចក្រ (Factory)</option>
+                      <option value="សហគ្រាស &amp; សិប្បកម្ម (SME/Craft)">សហគ្រាស &amp; សិប្បកម្ម (SME/Craft)</option>
+                      <option value="ម្ចាស់អាជីវកម្ម (Enterprise)">ម្ចាស់អាជីវកម្ម (Enterprise)</option>
+                      <option value="ម្ចាស់តូបលក់រាយ (Retail Stall)">ម្ចាស់តូបលក់រាយ (Retail Stall)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">ឈ្មោះរោងចក្រ / ហាង / ម្ចាស់តូប *</label>
+                    <input type="text" id="supMerchantName" required placeholder="ឧ. សិប្បកម្មទឹកត្រីមហាសិរី" class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">ឈ្មោះផលិតផល / ទំនិញ *</label>
+                    <input type="text" id="supProductName" required placeholder="ឧ. ទឹកត្រីធម្មជាតិ ១ កេះ (12ដប)" class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">វិស័យទំនិញ (Category)</label>
+                    <select id="supCategory" class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2">
+                      <option value="កសិផល &amp; អាហារ">កសិផល &amp; អាហារ</option>
+                      <option value="ឧស្សាហកម្ម &amp; រោងចក្រ">ឧស្សាហកម្ម &amp; រោងចក្រ</option>
+                      <option value="សិប្បកម្ម &amp; ផលិតផលខ្មែរ">សិប្បកម្ម &amp; ផលិតផលខ្មែរ</option>
+                      <option value="បច្ចេកវិទ្យា &amp; អេឡិចត្រូនិក">បច្ចេកវិទ្យា &amp; អេឡិចត្រូនិក</option>
+                      <option value="សុខភាព &amp; សម្រស់">សុខភាព &amp; សម្រស់</option>
+                      <option value="សំណង់ &amp; អចលនទ្រព្យ">សំណង់ &amp; អចលនទ្រព្យ</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                  <div>
+                    <label class="block font-bold text-emerald-800 mb-1">តម្លៃដើមលក់មកឱ្យ MSN ($) *</label>
+                    <input type="number" id="supCostPrice" step="0.01" min="0.1" required placeholder="ឧ. 10.00" class="w-full border border-emerald-300 bg-emerald-50/50 rounded-xl px-3 py-2 font-bold" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-amber-800 mb-1">តម្លៃលក់រាយសាធារណៈ ($) *</label>
+                    <input type="number" id="supRetailPrice" step="0.01" min="0.1" required placeholder="ឧ. 12.50" class="w-full border border-amber-300 bg-amber-50/50 rounded-xl px-3 py-2 font-bold" />
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">ចំនួនស្តុកដំបូង *</label>
+                    <input type="number" id="supInitialStock" min="1" required value="500" class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2 font-bold" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">ទីតាំងរាជធានី-ខេត្ត *</label>
+                    <select id="supProvince" class="w-full border border-slate-300 bg-white rounded-xl px-3 py-2">
+                      <option value="ភ្នំពេញ">រាជធានីភ្នំពេញ</option>
+                      <option value="សៀមរាប">ខេត្តសៀមរាប</option>
+                      <option value="បាត់ដំបង">ខេត្តបាត់ដំបង</option>
+                      <option value="កំពង់ចាម">ខេត្តកំពង់ចាម</option>
+                      <option value="ព្រះសីហនុ">ខេត្តព្រះសីហនុ</option>
+                      <option value="កណ្ដាល">ខេត្តកណ្ដាល</option>
+                      <option value="កំពត">ខេត្តកំពត</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block font-bold text-slate-700 mb-1">រូបភាពទំនិញ (ជ្រើសរើសរូប)</label>
+                    <input type="file" id="supImageFile" accept="image/*" onchange="previewSupplierImage(event)" class="w-full border border-slate-300 bg-white rounded-xl px-2 py-1.5 text-[11px]" />
+                  </div>
+                </div>
+
+                <div id="supImagePreviewBox" class="hidden bg-white border border-slate-200 rounded-xl p-2 flex items-center gap-3">
+                  <img id="supImagePreviewImg" src="" alt="Preview" class="w-14 h-14 object-cover rounded-lg border" />
+                  <span class="text-[11px] text-emerald-700 font-bold">✓ រូបភាពទំនិញត្រៀមរួចរាល់សម្រាប់បង្ហោះជាសាធារណៈ</span>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 rounded-xl shadow transition">
+                  🚀 បង្ហោះទំនិញចូល MSN Marketplaces ជាសាធារណៈភ្លាមៗ
+                </button>
+              </form>
+            </div>
+
+            <div class="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5">
+              <div class="flex items-center justify-between border-b border-slate-200 pb-2.5 mb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900">📊 តារាងតាមដានស្តុកផ្ទាល់ខ្លួន &amp; ការទូទាត់ថ្លៃដើមជូនអ្នកផ្គត់ផ្គង់</h3>
+                  <p class="text-[11px] text-slate-500">អ្នកផ្គត់ផ្គង់ និងម្ចាស់តូបអាចបន្ថែម/កែសម្រួលស្តុក និងពិនិត្យប្រាក់ថ្លៃដើមដែលទទួលបានភ្លាមៗ</p>
+                </div>
+              </div>
+              <div id="supplierInventoryTable" class="overflow-x-auto"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VIEW 3: CENTRAL ADMIN ORDER ROUTING -->
+        <div id="mp-view-admin" class="hidden mt-5 space-y-5">
+          <div class="bg-indigo-950 text-white rounded-2xl p-5 border border-indigo-700">
+            <h3 class="text-base font-extrabold text-amber-400">🛡️ មជ្ឈមណ្ឌលគ្រប់គ្រងការបញ្ជាទិញ Admin ធំ &amp; ការទូទាត់ហិរញ្ញវត្ថុស្វ័យប្រវត្តិ</h3>
+            <p class="text-xs text-slate-300 mt-1">
+              ១. រាល់ការបញ្ជាទិញរបស់សមាជិក ទឹកប្រាក់សរុបត្រូវផ្ទេរចូល <b>គណនីក្រុមហ៊ុន មហាសិរី (MSN)</b> ហើយប្រព័ន្ធទូទាត់ <b>ថ្លៃដើម (Supplier Wholesale Cost)</b> ជូនអ្នកផ្គត់ផ្គង់ភ្លាមៗដោយស្វ័យប្រវត្តិ។<br>
+              ២. ព័ត៌មានបញ្ជាទិញលោតចូលមកកាន់ <b>Admin ធំ</b> ដើម្បីទម្លាក់បន្តទៅកាន់ <b>ទីតាំងឃ្លាំង/តូបដែលនៅជិតអ្នកទិញបំផុត</b>។
+            </p>
+          </div>
+          <div id="adminOrdersList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: KPI EVALUATION, PROMOTION & REWARDS                            -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-4" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full text-xs font-bold">Merit-Based Performance &amp; Promotion Engine</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-1">📊 ប្រព័ន្ធវាយតម្លៃសមិទ្ធផល (KPIs) ការឡើងតំណែង និងប្រាក់រង្វាន់</h2>
+            <p class="text-xs text-slate-600">វាយតម្លៃដោយស្វ័យប្រវត្តិតាមលទ្ធផលការងារពិតប្រាកដ កំណើនបណ្ដាញ និងវិន័យអភិបាលកិច្ច។</p>
+          </div>
+        </div>
+        <div id="kpiTableContainer" class="overflow-x-auto mt-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: PUBLIC REGISTRATION, OFFICIAL SHAREABLE LINK & MSN-COINS       -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-5" class="hidden space-y-6">
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-3xl p-6 card-shadow border-2 border-amber-400">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-3 py-0.5 rounded-full">OFFICIAL PUBLIC INVITE &amp; SOCIAL SHARING LINK</span>
+            <h2 class="text-lg font-extrabold text-amber-400">🔗 Link ផ្លូវការសម្រាប់ផ្ញើចូល Telegram / WhatsApp / Messenger &amp; Post បណ្ដាញសង្គម</h2>
+            <p class="text-xs text-slate-300">ចម្លង Link ផ្លូវការខាងក្រោមផ្ញើជូនមនុស្សគ្រប់គ្នា ដើម្បីចុះឈ្មោះទទួល <b>+100 MSN-Coins</b> ភ្លាមៗ និងផ្ដល់ <b>+10 MSN-Coins</b> ជូនអ្នកណែនាំដោយស្វ័យប្រវត្តិ។</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="copyOfficialLink('url')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-4 py-2.5 rounded-xl text-xs shadow">
+              📋 ចម្លង Link ផ្លូវការ
+            </button>
+            <button onclick="shareToSocial('telegram')" class="bg-sky-500 hover:bg-sky-400 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs">
+              ✈️ Telegram
+            </button>
+            <button onclick="shareToSocial('whatsapp')" class="bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs">
+              💬 WhatsApp
+            </button>
+            <button onclick="shareToSocial('messenger')" class="bg-blue-600 hover:bg-blue-500 text-white font-bold px-3.5 py-2.5 rounded-xl text-xs">
+              ⚡ Messenger
+            </button>
+            <button onclick="openOfficialShareModal()" class="bg-white/15 hover:bg-white/25 text-white border border-white/30 font-bold px-3.5 py-2.5 rounded-xl text-xs">
+              📘 អត្ថបទ Post សង្គម
+            </button>
+          </div>
+        </div>
+        <div class="mt-3 bg-slate-950/70 border border-amber-500/40 rounded-xl px-3.5 py-2 flex items-center justify-between gap-2 text-xs">
+          <span id="inlineInviteUrlPreview" class="font-mono text-amber-300 truncate">https://msn-business.com.kh/?ref=MSN-1001&amp;join=1</span>
+          <span class="text-[11px] text-emerald-400 font-bold whitespace-nowrap">● Link សកម្ម ២៤/៧</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+          <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-200 pb-3">
+            📝 ទម្រង់ចុះឈ្មោះសមាជិកថ្មី (ទទួលបាន +100 MSN-Coins ភ្លាមៗ)
+          </h3>
+          <form onsubmit="handleNewMemberRegistration(event)" class="space-y-3.5 mt-4 text-xs">
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">ឈ្មោះពេញរបស់អ្នក (Full Name) *</label>
+              <input type="text" id="regMemberName" required placeholder="បញ្ចូលឈ្មោះពេញ..." class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">លេខទូរស័ព្ទ / Telegram *</label>
+                <input type="tel" id="regMemberPhone" required placeholder="012 345 678" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5" />
+              </div>
+              <div>
+                <label class="block font-bold text-slate-700 mb-1">រាជធានី / ខេត្ត *</label>
+                <select id="regMemberProvince" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
+                  <option value="រាជធានីភ្នំពេញ">រាជធានីភ្នំពេញ</option>
+                  <option value="ខេត្តសៀមរាប">ខេត្តសៀមរាប</option>
+                  <option value="ខេត្តបាត់ដំបង">ខេត្តបាត់ដំបង</option>
+                  <option value="ខេត្តកំពង់ចាម">ខេត្តកំពង់ចាម</option>
+                  <option value="ខេត្តព្រះសីហនុ">ខេត្តព្រះសីហនុ</option>
+                  <option value="ខេត្តកណ្ដាល">ខេត្តកណ្ដាល</option>
+                  <option value="ខេត្តកំពត">ខេត្តកំពត</option>
+                  <option value="ខេត្តតាកែវ">ខេត្តតាកែវ</option>
+                  <option value="ខេត្តបន្ទាយមានជ័យ">ខេត្តបន្ទាយមានជ័យ</option>
+                  <option value="ខេត្តស្វាយរៀង">ខេត្តស្វាយរៀង</option>
+                  <option value="ខេត្តព្រៃវែង">ខេត្តព្រៃវែង</option>
+                  <option value="ខេត្តកំពង់ស្ពឺ">ខេត្តកំពង់ស្ពឺ</option>
+                  <option value="ខេត្តកំពង់ធំ">ខេត្តកំពង់ធំ</option>
+                  <option value="ខេត្តកំពង់ឆ្នាំង">ខេត្តកំពង់ឆ្នាំង</option>
+                  <option value="ខេត្តពោធិ៍សាត់">ខេត្តពោធិ៍សាត់</option>
+                  <option value="ខេត្តក្រចេះ">ខេត្តក្រចេះ</option>
+                  <option value="ខេត្តស្ទឹងត្រែង">ខេត្តស្ទឹងត្រែង</option>
+                  <option value="ខេត្តរតនគិរី">ខេត្តរតនគិរី</option>
+                  <option value="ខេត្តមណ្ឌលគិរី">ខេត្តមណ្ឌលគិរី</option>
+                  <option value="ខេត្តព្រះវិហារ">ខេត្តព្រះវិហារ</option>
+                  <option value="ខេត្តឧត្តរមានជ័យ">ខេត្តឧត្តរមានជ័យ</option>
+                  <option value="ខេត្តកោះកុង">ខេត្តកោះកុង</option>
+                  <option value="ខេត្តប៉ៃលិន">ខេត្តប៉ៃលិន</option>
+                  <option value="ខេត្តកែប">ខេត្តកែប</option>
+                  <option value="ខេត្តត្បូងឃ្មុំ">ខេត្តត្បូងឃ្មុំ</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">តួនាទីចូលរួមក្នុងធនធានមនុស្សទាំង ៥ ផ្នែក *</label>
+              <select id="regMemberPillar" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 bg-white">
+                <option value="១. ពលកម្ម និងពេលវេលា">១. អ្នកមានពលកម្ម និងពេលវេលា</option>
+                <option value="២. ចំណេះដឹង និងជំនាញ">២. អ្នកមានចំណេះដឹង និងជំនាញ</option>
+                <option value="៣. ទ្រព្យសម្បត្តិ និងហិរញ្ញវត្ថុ">៣. អ្នកមានទ្រព្យសម្បត្តិ និងហិរញ្ញវត្ថុ</option>
+                <option value="៤. បណ្ដាញទំនាក់ទំនង">៤. អ្នកមានបណ្ដាញទំនាក់ទំនង</option>
+                <option value="៥. ម្ចាស់តូប និងអាជីវកម្ម">៥. ម្ចាស់តូប និងម្ចាស់អាជីវកម្មតូច-ធំ</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-bold text-slate-700 mb-1">លេខកូដអ្នកណែនាំ (Referrer ID — ទទួលបាន +10 MSN-Coins) *</label>
+              <input type="text" id="regReferrerId" value="MSN-1001" placeholder="ឧ. MSN-1001" class="w-full border border-amber-300 bg-amber-50/60 rounded-xl px-3.5 py-2.5 font-mono font-bold" />
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
+              <p class="font-bold text-slate-800 mb-1.5">តើអ្នកឯកភាពគោរពអនុវត្តតាមលក្ខន្តិកៈ និងបទបញ្ជាផ្ទៃក្នុង MSN ទេ? *</p>
+              <div class="flex items-center gap-4">
+                <label class="inline-flex items-center gap-1.5 font-bold text-emerald-700 cursor-pointer">
+                  <input type="radio" name="regConsentChoice" value="បាទ" checked class="accent-emerald-600" /> បាទ (Yes)
+                </label>
+                <label class="inline-flex items-center gap-1.5 font-bold text-emerald-700 cursor-pointer">
+                  <input type="radio" name="regConsentChoice" value="ចា៎ស" class="accent-emerald-600" /> ចា៎ស (Yes)
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-3 rounded-xl shadow-lg transition">
+              🎁 បញ្ជាក់ចុះឈ្មោះ &amp; ទទួល 100 MSN-Coins ភ្លាមៗ
+            </button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+              <div>
+                <h3 class="text-base font-extrabold text-slate-900">👛 គណនី MSN-Coins ផ្ទាល់ខ្លួន &amp; បញ្ជីសមាជិក</h3>
+                <p class="text-xs text-slate-500">ជ្រើសរើសគណនីដើម្បីពិនិត្យសមតុល្យកាក់ និងបង្កើត Link ណែនាំផ្ទាល់ខ្លួន</p>
+              </div>
+              <select id="activeMemberSelector" onchange="switchActiveMember(this.value)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-amber-50"></select>
+            </div>
+            <div id="memberWalletCard" class="mt-4"></div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+            <h3 class="text-sm font-extrabold text-slate-900 mb-3">📜 ប្រវត្តិប្រតិបត្តិការផ្ដល់ MSN-Coins ដោយស្វ័យប្រវត្តិ (Reward Ledger)</h3>
+            <div id="rewardLedgerContainer" class="space-y-2 max-h-64 overflow-y-auto"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: BOARD OF DIRECTORS & VIOLATION AUTO-ALERT CENTER               -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-6" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-rose-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <span class="bg-rose-100 text-rose-800 px-3 py-1 rounded-full text-xs font-bold">Auto-Governance &amp; Anti-Abuse Security</span>
+            <h2 class="text-lg font-extrabold text-slate-900 mt-1">🚨 មជ្ឈមណ្ឌលព្រមានស្វ័យប្រវត្តិ (Violation Auto-Alert Center)</h2>
+            <p class="text-xs text-slate-600">ករណីបុគ្គលក្នុងឋានានុក្រមណាមួយធ្វើខុស ឬរំលោភលើសិទ្ធិ/តួនាទី ប្រព័ន្ធនឹងផ្ញើសញ្ញាព្រមានដោយស្វ័យប្រវត្តិទៅគណនីផ្ទាល់ខ្លួនរបស់គាត់ និងទៅប្រធានក្រុមប្រឹក្សាភិបាលភ្លាមៗ។</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-4 text-xs">
+          <select id="violationTargetRole" class="border border-slate-300 rounded-xl px-3 py-2.5 font-bold">
+            <option value="ប្រធានសាខាខេត្តសៀមរាប (MSN-2005)">ប្រធានសាខាខេត្តសៀមរាប (MSN-2005)</option>
+            <option value="ប្រធានការិយាល័យទីផ្សារ (MSN-3012)">ប្រធានការិយាល័យទីផ្សារ (MSN-3012)</option>
+            <option value="តំណាងសហគមន៍ឃុំគំរូ (MSN-4088)">តំណាងសហគមន៍ឃុំគំរូ (MSN-4088)</option>
+          </select>
+          <input type="text" id="violationReasonInput" placeholder="បញ្ជាក់ករណីរំលោភតួនាទី ឬបទបញ្ជាផ្ទៃក្នុង..." class="border border-slate-300 rounded-xl px-3 py-2.5" />
+          <button onclick="triggerViolationAutoAlert()" class="bg-rose-600 hover:bg-rose-700 text-white font-extrabold px-4 py-2.5 rounded-xl">
+            🚨 បញ្ជូនសញ្ញាព្រមានស្វ័យប្រវត្តិ (សាមីខ្លួន &amp; ប្រធានក្រុមប្រឹក្សាភិបាល)
+          </button>
+        </div>
+
+        <div id="violationAlertsContainer" class="space-y-2.5 mt-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 7: 4-LANGUAGE SOP & JD FOR ALL 20 LEADERSHIP ROLES                -->
+    <!-- ===================================================================== -->
+    <section id="tab-panel-7" class="hidden space-y-6">
+      <div class="bg-white rounded-3xl p-6 card-shadow border border-slate-200">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900">📘 ឯកសារ SOP &amp; JD លម្អិតតាមតួនាទីនីមួយៗ (ទាំង ២០ តួនាទី — ៤ ភាសា)</h2>
+            <p class="text-xs text-slate-600 mt-1">បង្ហាញតួនាទី ភារកិច្ច នីតិវិធីប្រតិបត្តិស្ដង់ដារ (SOP) និងដែនកំណត់សិទ្ធិអំណាចជាភាសាខ្មែរ English 한국어 និង 中文។</p>
+          </div>
+          <input type="text" id="sopSearchInput" oninput="renderSopJdList()" placeholder="🔍 ស្វែងរកតាមតួនាទី ឬឈ្មោះថ្នាក់ដឹកនាំ..." class="border border-slate-300 rounded-xl px-3.5 py-2 text-xs w-64" />
+        </div>
+
+        <div id="sopJdContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- OFFICIAL FOOTER -->
+  <footer class="bg-slate-950 text-slate-300 border-t-4 border-amber-500 py-6 px-4 text-xs no-print">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+      <div>
+        <p class="font-moul text-amber-400 text-sm">ក្រុមហ៊ុន មហាសិរីណេតវើក (អឹមអេសអិន) ឯ.ក</p>
+        <p class="text-slate-400 mt-1">MAHASEREY NETWORK (MSN) CO., LTD. • ស្ដង់ដារគ្រប់គ្រងគុណភាព ISO 9001 &amp; សន្តិសុខទិន្នន័យ ISO/IEC 27001</p>
+      </div>
+      <div class="text-center md:text-right">
+        <p class="font-bold text-white">📞 ទំនាក់ទំនងផ្លូវការ MSN៖ <span class="text-amber-400">0883 683 999 / 0883 689 689</span></p>
+        <p class="text-emerald-400 font-semibold mt-0.5">អគ្គនាយក៖ 096 352 6656 • រាជធានីភ្នំពេញ ព្រះរាជាណាចក្រកម្ពុជា</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- COMPLETE SELF-CONTAINED JAVASCRIPT ENGINE (WITH ERROR HANDLING)         -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. APPLICATION STATE & STORAGE INITIALIZATION
+    const TOTAL_SHARES = 2000000;
+    const INITIAL_SHARE_PRICE = 20.00;
+    const WELCOME_BONUS_COINS = 100;
+    const REFERRAL_BONUS_COINS = 10;
+
+    let appState = {
+      lang: 'km',
+      cashInvested: 0,
+      economicValueAdded: 0,
+      pledgeCount: 1248,
+      mpSkus: 1250000,
+      mpMerchants: 18450,
+      mpGmv: 14850000,
+      companyAccountUsd: 14850000,
+      supplierSettledUsd: 11880000,
+      activeMemberId: 'MSN-1001',
+      members: [
+        { id: 'MSN-0001', name: 'លោក មេណ្ឌក៏ មុនី (អគ្គស្ថាបនិក)', phone: '096 352 6656', province: 'រាជធានីភ្នំពេញ', pillar: '៣. ទ្រព្យសម្បត្តិ និងហិរញ្ញវត្ថុ', coins: 5000, referrals: 12, referralEarned: 120, consent: 'បាទ', referrerId: 'SYSTEM' },
+        { id: 'MSN-0002', name: 'លោក ប៉ោង សោភ័ណ (ប្រធានអគ្គនាយកដ្ឋាន)', phone: '0883 683 999', province: 'រាជធានីភ្នំពេញ', pillar: '២. ចំណេះដឹង និងជំនាញ', coins: 1250, referrals: 5, referralEarned: 50, consent: 'បាទ', referrerId: 'MSN-0001' },
+        { id: 'MSN-0003', name: 'លោក ខេ យេត (ប្រធានអគ្គនាយកដ្ឋាន)', phone: '0883 689 689', province: 'រាជធានីភ្នំពេញ', pillar: '៤. បណ្ដាញទំនាក់ទំនង', coins: 1250, referrals: 5, referralEarned: 50, consent: 'បាទ', referrerId: 'MSN-0001' },
+        { id: 'MSN-1001', name: 'សមាជិកគំរូ MSN', phone: '012 888 999', province: 'រាជធានីភ្នំពេញ', pillar: '១. ពលកម្ម និងពេលវេលា', coins: 100, referrals: 0, referralEarned: 0, consent: 'បាទ', referrerId: 'MSN-0001' }
+      ],
+      marketplaceProducts: [
+        { sku: 'MSN-AGR-001', name: 'អង្ករផ្ការំដួលសរីរាង្គខេត្តបាត់ដំបង (50kg)', partnerType: 'សហគ្រាស & សិប្បកម្ម (SME/Craft)', merchant: 'សហគមន៍កសិកម្មបាត់ដំបង', province: 'បាត់ដំបង', category: 'កសិផល & អាហារ', costPrice: 35.00, price: 42.00, stock: 12500, soldCount: 320, supplierEarned: 11200.00, img: 'https://placehold.co/400x260/0f172a/fbbf24?text=MSN+Organic+Rice+50kg' },
+        { sku: 'MSN-AGR-002', name: 'ម្រេចកំពតសរីរាង្គស្ដង់ដារនាំចេញ (1kg)', partnerType: 'ម្ចាស់រោងចក្រ (Factory)', merchant: 'កសិដ្ឋានម្រេចមហាសិរី', province: 'កំពត', category: 'កសិផល & អាហារ', costPrice: 22.00, price: 28.50, stock: 8400, soldCount: 210, supplierEarned: 4620.00, img: 'https://placehold.co/400x260/064e3b/ffffff?text=Kampot+Organic+Pepper' },
+        { sku: 'MSN-TEC-104', name: 'ប្រព័ន្ធ POS ឆ្លាតវៃសម្រាប់ម្ចាស់តូប MSN', partnerType: 'ម្ចាស់អាជីវកម្ម (Enterprise)', merchant: 'MSN Digital Solutions', province: 'ភ្នំពេញ', category: 'បច្ចេកវិទ្យា & អេឡិចត្រូនិក', costPrice: 150.00, price: 185.00, stock: 3200, soldCount: 95, supplierEarned: 14250.00, img: 'https://placehold.co/400x260/1e1b4b/38bdf8?text=MSN+Smart+POS' },
+        { sku: 'MSN-HLT-209', name: 'ឈុតផលិតផលថែរក្សាសុខភាពធម្មជាតិ', partnerType: 'ម្ចាស់រោងចក្រ (Factory)', merchant: 'សៀមរាប វែលណេស', province: 'សៀមរាប', category: 'សុខភាព & សម្រស់', costPrice: 26.00, price: 35.00, stock: 6100, soldCount: 180, supplierEarned: 4680.00, img: 'https://placehold.co/400x260/14532d/bbf7d0?text=Natural+Wellness+Set' },
+        { sku: 'MSN-CON-315', name: 'សម្ភារៈសំណង់ និងថាមពលសូឡា', partnerType: 'ម្ចាស់អាជីវកម្ម (Enterprise)', merchant: 'កំពង់ចាម គ្រុប', province: 'កំពង់ចាម', category: 'សំណង់ & អចលនទ្រព្យ', costPrice: 270.00, price: 320.00, stock: 1950, soldCount: 44, supplierEarned: 11880.00, img: 'https://placehold.co/400x260/78350f/fde68a?text=Solar+Energy+Kit' },
+        { sku: 'MSN-AGR-412', name: 'គ្រាប់ស្វាយចន្ទីលីងរសជាតិដើម (5kg)', partnerType: 'ម្ចាស់តូបលក់រាយ (Retail Stall)', merchant: 'តូបលក់រាយសហគមន៍កំពង់ចាម', province: 'កំពង់ចាម', category: 'សិប្បកម្ម & ផលិតផលខ្មែរ', costPrice: 38.00, price: 48.00, stock: 9300, soldCount: 150, supplierEarned: 5700.00, img: 'https://placehold.co/400x260/451a03/fbbf24?text=Roasted+Cashew+5kg' }
+      ],
+      adminOrders: [
+        {
+          orderId: 'ORD-2026-8801',
+          time: '2026-12-14 16:20',
+          buyerName: 'សមាជិកគំរូ MSN (MSN-1001)',
+          buyerProvince: 'ភ្នំពេញ',
+          sku: 'MSN-AGR-001',
+          productName: 'អង្ករផ្ការំដួលសរីរាង្គខេត្តបាត់ដំបង (50kg)',
+          merchant: 'សហគមន៍កសិកម្មបាត់ដំបង',
+          qty: 2,
+          totalPaidToCompany: 84.00,
+          supplierCostPaid: 70.00,
+          companyMargin: 14.00,
+          paymentStatus: 'PAID_TO_MSN_&_SUPPLIER_SETTLED',
+          dispatchStatus: 'PENDING_ADMIN_DISPATCH',
+          assignedHub: ''
+        }
+      ],
+      rewardLedger: [
+        { id: 'TX-001', time: '2026-12-14 15:30', recipientId: 'MSN-1001', recipientName: 'សមាជិកគំរូ MSN', type: 'WELCOME_BONUS', amount: 100, note: 'ប្រាក់រង្វាន់ស្វាគមន៍ចុះឈ្មោះចូលរួមថ្មី (+100 MSN-Coins)' }
+      ],
+      violationAlerts: [
+        { id: 'ALT-001', time: '2026-12-14 09:15', target: 'ប្រធានការិយាល័យទីផ្សារគំរូ (MSN-3099)', reason: 'ការផ្សព្វផ្សាយតម្លៃខុសពីគោលការណ៍កំណត់របស់ក្រុមហ៊ុន', status: 'បានផ្ញើព្រមានទៅគណនីសាមីខ្លួន & ប្រធានក្រុមប្រឹក្សាភិបាល' }
+      ]
+    };
+
+    try {
+      const saved = localStorage.getItem('msn_platform_v523_rev37');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && parsed.members) appState = { ...appState, ...parsed };
+      }
+    } catch (e) {
+      console.warn('Storage load fallback:', e);
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem('msn_platform_v523_rev37', JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Storage save skipped:', e);
+      }
+    }
+
+    // 2. MULTI-LANGUAGE DICTIONARY (4 LANGUAGES)
+    const i18n = {
+      km: {
+        sharePriceLabel: 'តម្លៃភាគហ៊ុន MSN៖',
+        perShare: 'ហ៊ុន',
+        totalValuationLabel: 'ទ្រព្យសម្បត្តិសរុប MSN (២លានហ៊ុន)៖',
+        founderParityLabel: 'ធនធានបញ្ញាអគ្គស្ថាបនិក (៦៥% ជានិច្ច)៖',
+        tab1: '១. អភិបាលកិច្ច & ដ្យាក្រាមផ្លូវការ',
+        tab2: '២. តម្លៃចូលរួម ៥ ផ្នែក & ភាគីទាំង ៤',
+        tab3: '៣. MSN Marketplace (ទំនិញរាប់លាន)',
+        tab4: '៤. វាយតម្លៃ KPIs & ឡើងតំណែង',
+        tab5: '៥. ចុះឈ្មោះ & ប្រព័ន្ធ MSN-Coins (+100 / +10)',
+        tab6: '៦. ក្រុមប្រឹក្សាភិបាល & ព្រមានស្វ័យប្រវត្តិ',
+        tab7: '៧. SOP & JD ទាំង ២០ តួនាទី (៤ ភាសា)'
+      },
+      en: {
+        sharePriceLabel: 'MSN Share Price:',
+        perShare: 'Share',
+        totalValuationLabel: 'MSN Total Assets (2M Shares):',
+        founderParityLabel: 'Founder Intellectual Capital (65% Fixed):',
+        tab1: '1. Governance & Official Org Chart',
+        tab2: '2. 5 HR Pillars & 4 Stakeholders',
+        tab3: '3. MSN Marketplace (Multi-Million SKUs)',
+        tab4: '4. KPI Evaluation & Promotion',
+        tab5: '5. Register & MSN-Coins (+100 / +10)',
+        tab6: '6. Board & Violation Auto-Alerts',
+        tab7: '7. SOP & JD 20 Roles (4 Languages)'
+      },
+      ko: {
+        sharePriceLabel: 'MSN 주가:',
+        perShare: '주',
+        totalValuationLabel: 'MSN 총자산 (200만 주):',
+        founderParityLabel: '창립자 지적자본 (65% 영구 유지):',
+        tab1: '1. 거버넌스 및 공식 조직도',
+        tab2: '2. 5대 인적자원 및 4대 이해관계자',
+        tab3: '3. MSN 마켓플레이스 (수백만 상품)',
+        tab4: '4. KPI 평가 및 승진',
+        tab5: '5. 회원가입 및 MSN-Coins (+100 / +10)',
+        tab6: '6. 이사회 및 위반 자동경고',
+        tab7: '7. 20개 직책 SOP & JD (4개국어)'
+      },
+      zh: {
+        sharePriceLabel: 'MSN 股价：',
+        perShare: '股',
+        totalValuationLabel: 'MSN 总资产（200万股）：',
+        founderParityLabel: '创始人智力资本（永久65%）：',
+        tab1: '1. 公司治理与官方组织架构图',
+        tab2: '2. 五大人力资源与四大利益方',
+        tab3: '3. MSN 商城（百万级商品）',
+        tab4: '4. KPI 绩效评估与晋升',
+        tab5: '5. 注册与 MSN-Coins 自动奖励 (+100 / +10)',
+        tab6: '6. 董事会与违规自动预警',
+        tab7: '7. 20个职位 SOP & JD（四国语言）'
+      }
+    };
+
+    function setGlobalLanguage(lang) {
+      appState.lang = lang;
+      ['km', 'en', 'ko', 'zh'].forEach(code => {
+        const btn = document.getElementById('lang-btn-' + code);
+        if (btn) {
+          btn.className = code === lang
+            ? 'lang-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950'
+            : 'lang-btn px-2.5 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800';
+        }
+      });
+      const dict = i18n[lang] || i18n.km;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key]) el.textContent = dict[key];
+      });
+      renderSopJdList();
+      saveState();
+      showToast('ភាសាប្រព័ន្ធ / Language Updated', `បានប្តូរភាសាប្រើប្រាស់ទៅជា [${lang.toUpperCase()}] រួចរាល់។`);
+    }
+
+    // 3. TAB SWITCHING
+    function switchTab(tabIndex) {
+      for (let i = 1; i <= 7; i++) {
+        const panel = document.getElementById('tab-panel-' + i);
+        const btn = document.getElementById('tab-btn-' + i);
+        if (panel) panel.classList.toggle('hidden', i !== tabIndex);
+        if (btn) btn.classList.toggle('active', i === tabIndex);
+      }
+      if (tabIndex === 3) renderMarketplace();
+      if (tabIndex === 4) renderKpiEvaluation();
+      if (tabIndex === 5) renderMemberWalletAndLedger();
+      if (tabIndex === 6) renderViolationAlerts();
+      if (tabIndex === 7) renderSopJdList();
+    }
+
+    // 4. ANTI-DILUTION 65% INTELLECTUAL CAPITAL & VALUATION ENGINE
+    function recalculateValuationUI() {
+      const baseTotal = TOTAL_SHARES * INITIAL_SHARE_PRICE; // $40,000,000
+      const parityIntellectualBonus = appState.cashInvested > 0 ? (appState.cashInvested * (65 / 35)) : 0;
+      const founderTotalIntellectual = (baseTotal * 0.65) + parityIntellectualBonus + (appState.economicValueAdded * 0.65);
+      const totalCompanyValuation = baseTotal + appState.cashInvested + parityIntellectualBonus + appState.economicValueAdded;
+      const currentSharePrice = totalCompanyValuation / TOTAL_SHARES;
+
+      document.getElementById('liveSharePrice').textContent = '$' + currentSharePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('liveTotalValuation').textContent = '$' + totalCompanyValuation.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('liveFounderCapital').textContent = '$' + founderTotalIntellectual.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+      document.getElementById('cardCashInvested').textContent = '$' + appState.cashInvested.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('cardFounderIntellectual').textContent = '$' + founderTotalIntellectual.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('cardSharePrice').textContent = '$' + currentSharePrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('cardEconomicBonus').textContent = 'កំណើនសេដ្ឋកិច្ចសកម្មភាព៖ +$' + appState.economicValueAdded.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function simulateKimChangGillInvestment() {
+      appState.cashInvested += 50000000;
+      recalculateValuationUI();
+      saveState();
+      showToast('⚡ ករណីវិនិយោគ $50,000,000 (KIM CHANG GILL)', 'ធនធានបញ្ញាអគ្គស្ថាបនិក ៦៥% ជានិច្ច ត្រូវបានគណនាកើនឡើងស្មើសមាមាត្រដោយស្វ័យប្រវត្តិ!');
+    }
+
+    function handleCustomCashInvestment() {
+      const name = (document.getElementById('investorNameInput')?.value || '').trim() || 'ភាគហ៊ុនិកវិនិយោគ';
+      const amount = parseFloat(document.getElementById('investorAmountInput')?.value || '0');
+      if (!amount || amount <= 0) {
+        showToast('⚠️ សូមបញ្ចូលទឹកប្រាក់វិនិយោគ', 'សូមបញ្ចូលចំនួនទឹកប្រាក់ជា USD ឱ្យបានត្រឹមត្រូវ។');
+        return;
+      }
+      appState.cashInvested += amount;
+      recalculateValuationUI();
+      saveState();
+      document.getElementById('investorAmountInput').value = '';
+      showToast('⚖️ គណនាធនធានបញ្ញា ៦៥% ស្វ័យប្រវត្តិ!', `ភាគហ៊ុនិក [${name}] វិនិយោគ $${amount.toLocaleString()} USD -> ធនធានបញ្ញាអគ្គស្ថាបនិកកើនឡើងស្មើសមាមាត្រ ៦៥% ជានិច្ច!`);
+    }
+
+    function resetValuationDemo() {
+      appState.cashInvested = 0;
+      appState.economicValueAdded = 0;
+      recalculateValuationUI();
+      saveState();
+      showToast('🔄 កំណត់ឡើងវិញរួចរាល់', 'តម្លៃភាគហ៊ុនត្រូវបានកំណត់ទៅកម្រិតដំបូង $20.00 / ហ៊ុន។');
+    }
+
+    function recordEconomicActivity(activityName, economicUsd) {
+      appState.economicValueAdded += economicUsd;
+      recalculateValuationUI();
+      saveState();
+      showToast('📈 កំណើនតម្លៃសេដ្ឋកិច្ច & ភាគហ៊ុន MSN', `សកម្មភាព [${activityName}] បានបង្កើតតម្លៃសេដ្ឋកិច្ច +$${economicUsd.toLocaleString()} និងបង្កើនតម្លៃភាគហ៊ុនដោយស្វ័យប្រវត្តិ!`);
+    }
+
+    function submitGovernancePledge() {
+      const consent = document.querySelector('input[name="govConsent"]:checked')?.value;
+      const fullName = (document.getElementById('pledgeFullName')?.value || '').trim();
+      if (!consent || !fullName) {
+        showToast('⚠️ សូមជ្រើសរើស បាទ/ចា៎ស និងបញ្ចូលឈ្មោះ', 'សូមធីកជ្រើសរើសពាក្យ «បាទ» ឬ «ចា៎ស» រួចបញ្ចូលឈ្មោះពេញរបស់អ្នក។');
+        return;
+      }
+      appState.pledgeCount += 1;
+      document.getElementById('pledgeCountDisplay').textContent = appState.pledgeCount.toLocaleString();
+      document.getElementById('pledgeFullName').value = '';
+      saveState();
+      showToast(`✍️ កំណត់ត្រាប្ដេជ្ញាផ្លូវការ (${consent})`, `សូមអរគុណ [${fullName}] ដែលបានជ្រើសរើស «${consent}» និងប្ដេជ្ញាគោរពអនុវត្តលក្ខន្តិកៈ MSN យ៉ាងខ្ជាប់ខ្ជួន!`);
+    }
+
+    // 5. MARKETPLACE RENDERER, SELF-SERVICE SUPPLIER & CENTRAL ADMIN DISPATCH
+    let pendingUploadedImageUrl = '';
+
+    function switchMpSubView(viewName) {
+      ['public', 'supplier', 'admin'].forEach(v => {
+        const panel = document.getElementById('mp-view-' + v);
+        if (panel) panel.classList.toggle('hidden', v !== viewName);
+      });
+      if (viewName === 'public') renderMarketplace();
+      if (viewName === 'supplier') renderSupplierInventory();
+      if (viewName === 'admin') renderAdminOrders();
+    }
+
+    function previewSupplierImage(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      pendingUploadedImageUrl = objectUrl;
+      const box = document.getElementById('supImagePreviewBox');
+      const img = document.getElementById('supImagePreviewImg');
+      if (box && img) {
+        img.src = objectUrl;
+        box.classList.remove('hidden');
+      }
+    }
+
+    function handleSupplierPublishProduct(event) {
+      event.preventDefault();
+      try {
+        const partnerType = document.getElementById('supPartnerType').value;
+        const merchant = document.getElementById('supMerchantName').value.trim();
+        const name = document.getElementById('supProductName').value.trim();
+        const category = document.getElementById('supCategory').value;
+        const costPrice = parseFloat(document.getElementById('supCostPrice').value);
+        const retailPrice = parseFloat(document.getElementById('supRetailPrice').value);
+        const stock = parseInt(document.getElementById('supInitialStock').value, 10);
+        const province = document.getElementById('supProvince').value;
+
+        if (retailPrice < costPrice) {
+          showToast('⚠️ ពិនិត្យតម្លៃទំនិញ', 'តម្លៃលក់រាយសាធារណៈត្រូវធំជាង ឬស្មើតម្លៃដើមលក់មកឱ្យក្រុមហ៊ុន មហាសិរី។');
+          return;
+        }
+
+        const newSku = 'MSN-' + Date.now().toString().slice(-5);
+        const fallbackImg = `https://placehold.co/400x260/0f172a/fbbf24?text=${encodeURIComponent(name.slice(0, 22))}`;
+
+        const newProduct = {
+          sku: newSku,
+          name,
+          partnerType,
+          merchant,
+          province,
+          category,
+          costPrice,
+          price: retailPrice,
+          stock,
+          soldCount: 0,
+          supplierEarned: 0,
+          img: pendingUploadedImageUrl || fallbackImg
+        };
+
+        appState.marketplaceProducts.unshift(newProduct);
+        appState.mpSkus += 1;
+        appState.mpMerchants += 1;
+        recordEconomicActivity(`អ្នកផ្គត់ផ្គង់ [${merchant}] បង្ហោះទំនិញថ្មី [${name}]`, costPrice * stock * 0.25);
+
+        document.getElementById('supMerchantName').value = '';
+        document.getElementById('supProductName').value = '';
+        document.getElementById('supCostPrice').value = '';
+        document.getElementById('supRetailPrice').value = '';
+        document.getElementById('supImageFile').value = '';
+        pendingUploadedImageUrl = '';
+        document.getElementById('supImagePreviewBox').classList.add('hidden');
+
+        updateMarketplaceMetrics();
+        renderSupplierInventory();
+        renderMarketplace();
+        saveState();
+
+        showToast(
+          `🚀 ទំនិញ [${name}] លោតចូលទីផ្សារសាធារណៈស្វ័យប្រវត្តិ!`,
+          `លេខកូដ ${newSku} • តម្លៃដើមជូនអ្នកផ្គត់ផ្គង់ $${costPrice.toFixed(2)} • តម្លៃលក់សាធារណៈ $${retailPrice.toFixed(2)}។`
+        );
+      } catch (err) {
+        console.error(err);
+        showToast('⚠️ មានបញ្ហាក្នុងការបង្ហោះទំនិញ', 'សូមពិនិត្យទិន្នន័យ និងព្យាយាមម្ដងទៀត។');
+      }
+    }
+
+    function updateSupplierStock(sku, delta) {
+      const prod = appState.marketplaceProducts.find(p => p.sku === sku);
+      if (!prod) return;
+      prod.stock = Math.max(0, prod.stock + delta);
+      renderSupplierInventory();
+      renderMarketplace();
+      saveState();
+      showToast('📦 បច្ចុប្បន្នភាពស្តុកដោយខ្លួនឯង', `ស្តុកទំនិញ [${prod.name}] បច្ចុប្បន្នមានចំនួន ${prod.stock.toLocaleString()} ឯកតា។`);
+    }
+
+    function renderSupplierInventory() {
+      const container = document.getElementById('supplierInventoryTable');
+      if (!container) return;
+      container.innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-900 text-amber-400">
+              <th class="p-2.5 rounded-tl-xl">ទំនិញ &amp; អ្នកផ្គត់ផ្គង់</th>
+              <th class="p-2.5">តម្លៃដើម (Supplier)</th>
+              <th class="p-2.5">តម្លៃលក់រាយ</th>
+              <th class="p-2.5">ស្តុកនៅសល់</th>
+              <th class="p-2.5">ទូទាត់ថ្លៃដើមរួច</th>
+              <th class="p-2.5 rounded-tr-xl">គ្រប់គ្រងស្តុក</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            ${appState.marketplaceProducts.map(p => `
+              <tr class="hover:bg-slate-50">
+                <td class="p-2.5">
+                  <p class="font-bold text-slate-900">${p.name}</p>
+                  <p class="text-[10px] text-slate-500">${p.sku} • ${p.merchant} (${p.partnerType})</p>
+                </td>
+                <td class="p-2.5 font-extrabold text-emerald-700">$${p.costPrice.toFixed(2)}</td>
+                <td class="p-2.5 font-bold text-amber-700">$${p.price.toFixed(2)}</td>
+                <td class="p-2.5 font-black text-slate-900">${p.stock.toLocaleString()}</td>
+                <td class="p-2.5 font-extrabold text-emerald-600">$${(p.supplierEarned || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
+                <td class="p-2.5">
+                  <div class="flex items-center gap-1">
+                    <button onclick="updateSupplierStock('${p.sku}', 50)" class="bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold px-2 py-1 rounded">+50</button>
+                    <button onclick="updateSupplierStock('${p.sku}', -10)" class="bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold px-2 py-1 rounded">-10</button>
+                  </div>
+                </td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    function updateMarketplaceMetrics() {
+      const pendingCount = appState.adminOrders.filter(o => o.dispatchStatus === 'PENDING_ADMIN_DISPATCH').length;
+      if (document.getElementById('mpTotalSkus')) document.getElementById('mpTotalSkus').textContent = appState.mpSkus.toLocaleString();
+      if (document.getElementById('mpTotalMerchants')) document.getElementById('mpTotalMerchants').textContent = appState.mpMerchants.toLocaleString();
+      if (document.getElementById('mpCompanyAccountBalance')) document.getElementById('mpCompanyAccountBalance').textContent = '$' + appState.companyAccountUsd.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      if (document.getElementById('mpSupplierSettledTotal')) document.getElementById('mpSupplierSettledTotal').textContent = '$' + appState.supplierSettledUsd.toLocaleString('en-US', { minimumFractionDigits: 2 });
+      if (document.getElementById('mpPendingOrdersCount')) document.getElementById('mpPendingOrdersCount').textContent = `${pendingCount} វិក្កយបត្រ`;
+      if (document.getElementById('adminPendingBadge')) document.getElementById('adminPendingBadge').textContent = pendingCount;
+    }
+
+    function renderMarketplace() {
+      updateMarketplaceMetrics();
+      const q = (document.getElementById('mpSearchInput')?.value || '').toLowerCase();
+      const prov = document.getElementById('mpProvinceFilter')?.value || 'ALL';
+      const cat = document.getElementById('mpCategoryFilter')?.value || 'ALL';
+
+      const filtered = appState.marketplaceProducts.filter(p => {
+        const matchQ = p.name.toLowerCase().includes(q) || p.merchant.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+        const matchP = prov === 'ALL' || p.province === prov;
+        const matchC = cat === 'ALL' || p.category === cat;
+        return matchQ && matchP && matchC;
+      });
+
+      const grid = document.getElementById('marketplaceGrid');
+      if (!grid) return;
+      grid.innerHTML = filtered.map(p => `
+        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-slate-50 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="relative h-36 bg-slate-900">
+              <img src="${p.img}" onerror="this.src='https://placehold.co/400x260/0f172a/fbbf24?text=MSN+Product'" alt="${p.name}" class="w-full h-full object-cover" />
+              <span class="absolute top-2 left-2 bg-slate-950/90 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded">${p.sku}</span>
+              <span class="absolute top-2 right-2 bg-emerald-600 text-white text-[10px] font-bold px-2 py-0.5 rounded">📍 ${p.province}</span>
+            </div>
+            <div class="p-3.5">
+              <span class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">${p.partnerType || 'ដៃគូយុទ្ធសាស្ត្រ MSN'}</span>
+              <h3 class="font-bold text-slate-900 text-xs mt-1.5">${p.name}</h3>
+              <p class="text-[11px] text-slate-600 mt-1">🏭 ${p.merchant}</p>
+              <p class="text-[11px] text-emerald-700 font-semibold mt-0.5">ស្តុក៖ ${p.stock.toLocaleString()} ឯកតា</p>
+            </div>
+          </div>
+          <div class="px-3.5 pb-3.5 pt-2.5 border-t border-slate-200 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] text-slate-400 block">តម្លៃលក់រាយសាធារណៈ</span>
+              <span class="text-base font-black text-amber-600">$${p.price.toFixed(2)}</span>
+            </div>
+            <button onclick="orderMarketplaceProduct('${p.sku}')" ${p.stock <= 0 ? 'disabled' : ''} class="bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-400 text-white font-bold px-3 py-2 rounded-xl text-xs shadow">
+              🛒 បញ្ជាទិញឥឡូវនេះ
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function orderMarketplaceProduct(sku) {
+      const prod = appState.marketplaceProducts.find(p => p.sku === sku);
+      if (!prod || prod.stock <= 0) {
+        showToast('⚠️ អស់ស្តុក', 'ទំនិញនេះអស់ពីស្តុកបណ្ដោះអាសន្ន។');
+        return;
+      }
+
+      const activeMember = appState.members.find(m => m.id === appState.activeMemberId) || appState.members[0];
+      const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      const orderId = 'ORD-2026-' + Date.now().toString().slice(-4);
+
+      prod.stock -= 1;
+      prod.soldCount = (prod.soldCount || 0) + 1;
+      prod.supplierEarned = (prod.supplierEarned || 0) + prod.costPrice;
+      if (activeMember) activeMember.coins += 5;
+
+      const companyNetMargin = Math.max(0, prod.price - prod.costPrice);
+      appState.companyAccountUsd += prod.price;
+      appState.supplierSettledUsd += prod.costPrice;
+      appState.mpGmv += prod.price;
+      appState.economicValueAdded += prod.price * 10;
+
+      appState.adminOrders.unshift({
+        orderId,
+        time: nowStr,
+        buyerName: `${activeMember.name} (${activeMember.id})`,
+        buyerProvince: activeMember.province,
+        sku: prod.sku,
+        productName: prod.name,
+        merchant: prod.merchant,
+        qty: 1,
+        totalPaidToCompany: prod.price,
+        supplierCostPaid: prod.costPrice,
+        companyMargin: companyNetMargin,
+        paymentStatus: 'PAID_TO_MSN_&_SUPPLIER_SETTLED',
+        dispatchStatus: 'PENDING_ADMIN_DISPATCH',
+        assignedHub: ''
+      });
+
+      recalculateValuationUI();
+      renderMemberWalletAndLedger();
+      renderMarketplace();
+      saveState();
+
+      showToast(
+        `✅ ការទូទាត់ជោគជ័យ (${orderId}) — លោតចូល Admin ធំ!`,
+        `១. ប្រាក់ $${prod.price.toFixed(2)} ចូលគណនីក្រុមហ៊ុន MSN • ២. ទូទាត់ថ្លៃដើម $${prod.costPrice.toFixed(2)} ជូន [${prod.merchant}] ភ្លាមៗ • ៣. ព័ត៌មានបញ្ជាទិញបានលោតចូល Admin ធំដើម្បីទម្លាក់ទៅទីតាំងជិតអ្នកទិញ!`
+      );
+    }
+
+    function dispatchOrderToNearestHub(orderId) {
+      const order = appState.adminOrders.find(o => o.orderId === orderId);
+      const selectEl = document.getElementById('hub-select-' + orderId);
+      if (!order || !selectEl) return;
+      order.dispatchStatus = 'DISPATCHED_TO_NEAREST_HUB';
+      order.assignedHub = selectEl.value;
+      updateMarketplaceMetrics();
+      renderAdminOrders();
+      saveState();
+      showToast(
+        `🚚 Admin ធំបានទម្លាក់បញ្ជាទិញ ${orderId} រួចរាល់!`,
+        `បានបញ្ជូនព័ត៌មានដឹកជញ្ជូនទៅកាន់ [${order.assignedHub}] ដែលនៅជិតអ្នកទិញ (${order.buyerProvince}) ភ្លាមៗ។`
+      );
+    }
+
+    function renderAdminOrders() {
+      const container = document.getElementById('adminOrdersList');
+      if (!container) return;
+      container.innerHTML = appState.adminOrders.map(o => `
+        <div class="border ${o.dispatchStatus === 'PENDING_ADMIN_DISPATCH' ? 'border-amber-400 bg-amber-50/40' : 'border-emerald-300 bg-emerald-50/30'} rounded-2xl p-4 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2.5">
+            <div>
+              <span class="bg-slate-900 text-amber-400 font-mono font-bold px-2.5 py-0.5 rounded">${o.orderId}</span>
+              <span class="font-bold text-slate-900 ml-2">${o.productName} (x${o.qty})</span>
+            </div>
+            <span class="text-[11px] text-slate-500">${o.time}</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mt-3">
+            <div>
+              <p class="text-slate-500">អ្នកបញ្ជាទិញ &amp; ទីតាំង៖</p>
+              <p class="font-bold text-slate-900">${o.buyerName}</p>
+              <p class="text-indigo-700 font-bold">📍 ទីតាំងអ្នកទិញ៖ ${o.buyerProvince}</p>
+            </div>
+            <div>
+              <p class="text-slate-500">អ្នកផ្គត់ផ្គង់ &amp; ការទូទាត់ហិរញ្ញវត្ថុ៖</p>
+              <p class="font-bold text-slate-900">🏭 ${o.merchant}</p>
+              <p class="text-amber-700 font-bold">🏛️ ចូលគណនីក្រុមហ៊ុន៖ $${o.totalPaidToCompany.toFixed(2)}</p>
+              <p class="text-emerald-700 font-bold">✅ ទូទាត់ថ្លៃដើមជូនអ្នកផ្គត់ផ្គង់ភ្លាមៗ៖ $${o.supplierCostPaid.toFixed(2)}</p>
+            </div>
+            <div class="flex flex-col justify-between">
+              ${o.dispatchStatus === 'PENDING_ADMIN_DISPATCH' ? `
+                <label class="font-bold text-slate-800 mb-1">Admin ធំទម្លាក់ទៅទីតាំងជិតអ្នកទិញ៖</label>
+                <div class="flex gap-1.5">
+                  <select id="hub-select-${o.orderId}" class="border border-slate-300 bg-white rounded-xl px-2 py-1.5 flex-1 font-bold">
+                    <option value="សាខា &amp; តូបលក់រាយជិតអ្នកទិញ (${o.buyerProvince} - តំបន់ទី១)">សាខា &amp; តូបជិតអ្នកទិញ (${o.buyerProvince})</option>
+                    <option value="ឃ្លាំងស្តុកប្រចាំខេត្ត/រាជធានី ${o.buyerProvince}">ឃ្លាំងស្តុកប្រចាំ ${o.buyerProvince}</option>
+                    <option value="តូបដៃគូសហគមន៍មូលដ្ឋានជិតបំផុត">តូបដៃគូសហគមន៍ជិតបំផុត</option>
+                  </select>
+                  <button onclick="dispatchOrderToNearestHub('${o.orderId}')" class="bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold px-3 py-1.5 rounded-xl whitespace-nowrap">
+                    🚚 ទម្លាក់ទីតាំង
+                  </button>
+                </div>
+              ` : `
+                <div class="bg-emerald-100 border border-emerald-300 text-emerald-900 p-2.5 rounded-xl">
+                  <p class="font-extrabold">✓ Admin ធំបានទម្លាក់ព័ត៌មានរួចរាល់</p>
+                  <p class="mt-0.5">ទីតាំងដឹកជញ្ជូន៖ <b>${o.assignedHub}</b></p>
+                </div>
+              `}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function scaleMillionSkus() {
+      appState.mpSkus += 250000;
+      appState.mpMerchants += 1200;
+      updateMarketplaceMetrics();
+      recordEconomicActivity('ពង្រីកបណ្ដាញទំនិញ Marketplace +250,000 SKUs', 150000);
+    }
+
+    // 6. KPI EVALUATION TABLE
+    function renderKpiEvaluation() {
+      const rows = [
+        { name: 'លោក ប៉ោង សោភ័ណ (POANG SOPHORN)', role: 'ប្រធានអគ្គនាយកដ្ឋានអភិវឌ្ឍន៍ធនធានមនុស្ស វិទ្យាស្ថានអប់រំ និងបណ្ដុះបណ្ដាល', score: 98, status: 'ឆ្នើមបំផុត (A+)', bonus: '+$2,500 & 500 MSN-Coins' },
+        { name: 'លោក ខេ យេត (KHE YET)', role: 'ប្រធានអគ្គនាយកដ្ឋានអភិវឌ្ឍន៍អាជីវកម្ម ពាណិជ្ជកម្ម និងទីផ្សារ', score: 97, status: 'ឆ្នើមបំផុត (A+)', bonus: '+$2,500 & 500 MSN-Coins' },
+        { name: 'នាយកសាខាខេត្តសៀមរាប', role: 'ប្រធានសាខាថ្នាក់រាជធានី-ខេត្ត', score: 92, status: 'ល្អប្រសើរ (A)', bonus: '+$1,200 & 250 MSN-Coins' }
+      ];
+      document.getElementById('kpiTableContainer').innerHTML = `
+        <table class="w-full text-left border-collapse text-xs">
+          <thead>
+            <tr class="bg-slate-900 text-amber-400">
+              <th class="p-3 rounded-tl-xl">ថ្នាក់ដឹកនាំ</th>
+              <th class="p-3">តួនាទី</th>
+              <th class="p-3">ពិន្ទុ KPI</th>
+              <th class="p-3">ចំណាត់ថ្នាក់</th>
+              <th class="p-3 rounded-tr-xl">ប្រាក់រង្វាន់លើកទឹកចិត្ត</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200">
+            ${rows.map(r => `
+              <tr class="hover:bg-slate-50">
+                <td class="p-3 font-bold text-slate-900">${r.name}</td>
+                <td class="p-3 text-slate-700">${r.role}</td>
+                <td class="p-3 font-black text-emerald-600">${r.score}/100</td>
+                <td class="p-3"><span class="bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-full font-bold">${r.status}</span></td>
+                <td class="p-3 font-bold text-amber-700">${r.bonus}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      `;
+    }
+
+    // 7. VIOLATION AUTO-ALERT ENGINE
+    function triggerViolationAutoAlert() {
+      const target = document.getElementById('violationTargetRole').value;
+      const reason = document.getElementById('violationReasonInput').value.trim();
+      if (!reason) {
+        showToast('⚠️ សូមបញ្ជាក់មូលហេតុ', 'សូមសរសេរព័ត៌មានលម្អិតនៃការរំលោភតួនាទី ឬបទបញ្ជាផ្ទៃក្នុង។');
+        return;
+      }
+      const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+      appState.violationAlerts.unshift({
+        id: 'ALT-' + Date.now().toString().slice(-3),
+        time: nowStr,
+        target,
+        reason,
+        status: 'បានផ្ញើសញ្ញាព្រមានស្វ័យប្រវត្តិទៅគណនីសាមីខ្លួន & ប្រធានក្រុមប្រឹក្សាភិបាល (លោក មេណ្ឌក៏ មុនី)'
+      });
+      document.getElementById('violationReasonInput').value = '';
+      renderViolationAlerts();
+      saveState();
+      showToast('🚨 សញ្ញាព្រមានស្វ័យប្រវត្តិត្រូវបានបញ្ជូន!', `ប្រព័ន្ធបានផ្ញើការព្រមានទៅ [${target}] និងប្រធានក្រុមប្រឹក្សាភិបាលភ្លាមៗ។`);
+    }
+
+    function renderViolationAlerts() {
+      const el = document.getElementById('violationAlertsContainer');
+      if (!el) return;
+      el.innerHTML = appState.violationAlerts.map(a => `
+        <div class="bg-rose-50 border-l-4 border-rose-600 p-3.5 rounded-xl text-xs">
+          <div class="flex items-center justify-between font-bold text-rose-900">
+            <span>🚨 ${a.id} — គោលដៅ៖ ${a.target}</span>
+            <span class="text-[10px] text-slate-500">${a.time}</span>
+          </div>
+          <p class="text-slate-800 mt-1"><b>ករណីល្មើស៖</b> ${a.reason}</p>
+          <p class="text-rose-700 font-semibold mt-1">📡 ស្ថានភាព៖ ${a.status}</p>
+        </div>
+      `).join('');
+    }
+
+    // 8. 4-LANGUAGE SOP & JD FOR LEADERSHIP ROLES
+    const sopRolesData = [
+      {
+        code: 'ROLE-01',
+        title: { km: 'អគ្គស្ថាបនិក និងប្រធានក្រុមប្រឹក្សាភិបាល — លោក មេណ្ឌក៏ មុនី (MEND MONY)', en: 'Founder & Chairman of the Board — MEND MONY', ko: '총창립자 겸 이사회 의장 — MEND MONY', zh: '总创始人兼董事长 — MEND MONY' },
+        sop: {
+          km: 'កាន់កាប់ភាគហ៊ុនធនធានបញ្ញា ៦៥% ជានិច្ច និងឆន្ទានុសិទ្ធិពិសេស ១០០% លើការអនុម័តគោលនយោបាយ ការតែងតាំងថ្នាក់ដឹកនាំ និងការការពារផលប្រយោជន៍រួមរបស់ក្រុមហ៊ុន។',
+          en: 'Holds permanent 65% intellectual capital equity and 100% executive veto/approval authority over strategic policies, appointments, and corporate protection.',
+          ko: '영구 65% 지적자본 지분과 전략 정책, 임원 임명 및 회사 보호에 대한 100% 최종 승인 권한을 보유합니다.',
+          zh: '永久持有65%智力资本股权及对战略政策、高管任命与公司保护的100%最终审批权。'
+        }
+      },
+      {
+        code: 'ROLE-02',
+        title: { km: 'ប្រធានអគ្គនាយកដ្ឋានអភិវឌ្ឍន៍អាជីវកម្ម ពាណិជ្ជកម្ម និងទីផ្សារ — លោក ខេ យេត (KHE YET)', en: 'Director General of Business Development, Commerce & Marketing — KHE YET', ko: '사업개발·상업·마케팅 총국장 — KHE YET', zh: '商业发展、贸易与市场总局局长 — KHE YET' },
+        sop: {
+          km: 'ដឹកនាំការពង្រីកទីផ្សារ MSN Marketplace ការតភ្ជាប់ដៃគូពាណិជ្ជកម្ម វិនិយោគិនជាតិ-អន្តរជាតិ និងជំរុញកំណើនចរាចរណ៍ទំនិញរាប់លានមុខតាមស្ដង់ដារ។',
+          en: 'Leads MSN Marketplace expansion, national/international business partnerships, and multi-million SKU commercial growth.',
+          ko: 'MSN 마켓플레이스 확장, 국내외 비즈니스 파트너십 및 수백만 SKU 상업 성장을 총괄합니다.',
+          zh: '领导 MSN 商城拓展、国内外商业合作及百万级商品商业增长。'
+        }
+      },
+      {
+        code: 'ROLE-03',
+        title: { km: 'ប្រធានអគ្គនាយកដ្ឋានអភិវឌ្ឍន៍ធនធានមនុស្ស វិទ្យាស្ថានអប់រំ និងបណ្ដុះបណ្ដាល — លោក ប៉ោង សោភ័ណ (POANG SOPHORN)', en: 'Director General of HR Development, Education & Training Institute — POANG SOPHORN', ko: '인적자원개발·교육훈련원 총국장 — POANG SOPHORN', zh: '人力资源发展与教育培训学院总局局长 — POANG SOPHORN' },
+        sop: {
+          km: 'គ្រប់គ្រងវិទ្យាស្ថានអប់រំ និងបណ្ដុះបណ្ដាល MSN កសាងសមត្ថភាពធនធានមនុស្សទាំង ៥ ផ្នែក និងវាយតម្លៃគុណភាពបុគ្គលិក-ថ្នាក់ដឹកនាំគ្រប់ជាន់ថ្នាក់។',
+          en: 'Manages the MSN Education & Training Institute, builds capacity across all 5 HR pillars, and certifies leadership quality.',
+          ko: 'MSN 교육훈련원을 운영하고 5대 인적자원 역량을 강화하며 전 계층 리더십 품질을 인증합니다.',
+          zh: '管理 MSN 教育培训学院，提升五大人力资源能力并认证各级领导素质。'
+        }
+      },
+      {
+        code: 'ROLE-04',
+        title: { km: 'ប្រធានសាខាទាំង ២៥ រាជធានី-ខេត្ត & គណៈកម្មការសហគមន៍មូលដ្ឋាន', en: '25 Provincial Branch Directors & Local Community Committees', ko: '25개 주·시 지사장 및 지역사회 위원회', zh: '25个省市分公司总监及基层社区委员会' },
+        sop: {
+          km: 'អនុវត្តផែនការចុះឈ្មោះសមាជិក (+100 Coins) ការណែនាំបណ្ដាញ (+10 Coins) ការប្រមូលផលិតផលសហគមន៍ចូល Marketplace និងរាយការណ៍ទៀងទាត់ជូនអគ្គនាយកដ្ឋាន។',
+          en: 'Executes member onboarding (+100 Coins), network referrals (+10 Coins), local product onboarding into Marketplace, and weekly reporting.',
+          ko: '회원 가입(+100 Coins), 네트워크 추천(+10 Coins), 지역 상품 마켓플레이스 입점 및 주간 보고를 수행합니다.',
+          zh: '执行会员注册（+100 Coins）、网络推荐（+10 Coins）、社区商品入驻商城及每周汇报。'
+        }
+      }
+    ];
+
+    function renderSopJdList() {
+      const container = document.getElementById('sopJdContainer');
+      if (!container) return;
+      const lang = appState.lang || 'km';
+      const q = (document.getElementById('sopSearchInput')?.value || '').toLowerCase();
+      const filtered = sopRolesData.filter(item =>
+        (item.title[lang] || item.title.km).toLowerCase().includes(q) ||
+        (item.sop[lang] || item.sop.km).toLowerCase().includes(q)
+      );
+      container.innerHTML = filtered.map(item => `
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs">
+          <span class="bg-slate-900 text-amber-400 text-[10px] font-bold px-2 py-0.5 rounded">${item.code}</span>
+          <h3 class="font-extrabold text-slate-900 text-sm mt-2">${item.title[lang] || item.title.km}</h3>
+          <p class="text-slate-700 mt-2 leading-relaxed"><b>SOP &amp; JD:</b> ${item.sop[lang] || item.sop.km}</p>
+        </div>
+      `).join('');
+    }
+
+    // 9. TOAST HELPER
+    let toastTimer = null;
+    function showToast(title, message) {
+      const banner = document.getElementById('toastBanner');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      banner.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 6500);
+    }
+
+    function hideToast() {
+      document.getElementById('toastBanner').classList.add('hidden');
+    }
+
+    // 10. MEMBER REGISTRATION, WALLET LEDGER & OFFICIAL SHAREABLE LINK ENGINE
+    function handleNewMemberRegistration(event) {
+      event.preventDefault();
+      const name = document.getElementById('regMemberName').value.trim();
+      const phone = document.getElementById('regMemberPhone').value.trim();
+      const province = document.getElementById('regMemberProvince').value;
+      const pillar = document.getElementById('regMemberPillar').value;
+      const referrerInput = document.getElementById('regReferrerId').value.trim().toUpperCase();
+      const consent = document.querySelector('input[name="regConsentChoice"]:checked')?.value || 'បាទ';
+
+      const newId = 'MSN-' + (1000 + appState.members.length + 1);
+      const nowStr = new Date().toISOString().slice(0, 16).replace('T', ' ');
+
+      const newMember = {
+        id: newId,
+        name,
+        phone,
+        province,
+        pillar,
+        coins: WELCOME_BONUS_COINS,
+        referrals: 0,
+        referralEarned: 0,
+        consent,
+        referrerId: referrerInput || 'NONE'
+      };
+      appState.members.unshift(newMember);
+      appState.activeMemberId = newId;
+
+      appState.rewardLedger.unshift({
+        id: 'TX-' + Date.now().toString().slice(-4),
+        time: nowStr,
+        recipientId: newId,
+        recipientName: name,
+        type: 'WELCOME_BONUS',
+        amount: WELCOME_BONUS_COINS,
+        note: `ចុះឈ្មោះចូលរួមថ្មី (${consent}) ទទួលបាន +${WELCOME_BONUS_COINS} MSN-Coins ភ្លាមៗ`
+      });
+
+      let refMsg = '';
+      if (referrerInput) {
+        const refMember = appState.members.find(m => m.id.toUpperCase() === referrerInput && m.id !== newId);
+        if (refMember) {
+          refMember.coins += REFERRAL_BONUS_COINS;
+          refMember.referrals += 1;
+          refMember.referralEarned += REFERRAL_BONUS_COINS;
+          appState.rewardLedger.unshift({
+            id: 'TX-' + (Date.now() + 1).toString().slice(-4),
+            time: nowStr,
+            recipientId: refMember.id,
+            recipientName: refMember.name,
+            type: 'REFERRAL_BONUS',
+            amount: REFERRAL_BONUS_COINS,
+            note: `ណែនាំសមាជិកថ្មី [${name} - ${newId}] ទទួលបាន +${REFERRAL_BONUS_COINS} MSN-Coins ភ្លាមៗ`
+          });
+          refMsg = ` • អ្នកណែនាំ [${refMember.name}] ទទួលបាន +${REFERRAL_BONUS_COINS} MSN-Coins ភ្លាមៗ!`;
+        }
+      }
+
+      document.getElementById('regMemberName').value = '';
+      document.getElementById('regMemberPhone').value = '';
+      recordEconomicActivity(`ចុះឈ្មោះសមាជិកថ្មី [${name}]`, 15000);
+      renderMemberWalletAndLedger();
+      saveState();
+
+      showToast(
+        `🎉 ស្វាគមន៍ ${name} (${newId})! ទទួលបាន +100 MSN-Coins!`,
+        `ប្រព័ន្ធបានបញ្ចូល 100 MSN-Coins ចូលគណនីរបស់អ្នកដោយស្វ័យប្រវត្តិ${refMsg}`
+      );
+    }
+
+    function switchActiveMember(memberId) {
+      appState.activeMemberId = memberId;
+      renderMemberWalletAndLedger();
+      saveState();
+    }
+
+    function renderMemberWalletAndLedger() {
+      const activeMember = appState.members.find(m => m.id === appState.activeMemberId) || appState.members[0];
+      if (!activeMember) return;
+
+      document.getElementById('headerActiveMemberName').textContent = activeMember.name;
+      document.getElementById('headerMemberCoins').textContent = activeMember.coins.toLocaleString();
+
+      const selector = document.getElementById('activeMemberSelector');
+      if (selector) {
+        selector.innerHTML = appState.members.map(m =>
+          `<option value="${m.id}" ${m.id === activeMember.id ? 'selected' : ''}>${m.id} — ${m.name} (${m.coins} Coins)</option>`
+        ).join('');
+      }
+
+      const walletCard = document.getElementById('memberWalletCard');
+      if (walletCard) {
+        walletCard.innerHTML = `
+          <div class="bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl p-5 border border-amber-400/50">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="bg-amber-500 text-slate-950 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">${activeMember.id}</span>
+                <h4 class="text-base font-extrabold text-white mt-1">${activeMember.name}</h4>
+                <p class="text-xs text-slate-300">📍 ${activeMember.province} • 📞 ${activeMember.phone}</p>
+              </div>
+              <div class="text-right">
+                <span class="text-[11px] text-amber-300 block">សមតុល្យកាក់បច្ចុប្បន្ន</span>
+                <span class="text-2xl font-black text-amber-400">${activeMember.coins.toLocaleString()} <span class="text-xs">MSN-Coins</span></span>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-700 text-xs">
+              <div>
+                <span class="text-slate-400 block text-[11px]">សមាជិកណែនាំបាន</span>
+                <span class="font-extrabold text-emerald-400">${activeMember.referrals} នាក់</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block text-[11px]">កាក់ពីការណែនាំ (+10)</span>
+                <span class="font-extrabold text-amber-300">+${activeMember.referralEarned} Coins</span>
+              </div>
+              <div class="text-right">
+                <button onclick="openOfficialShareModal('${activeMember.id}')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold px-3 py-1.5 rounded-xl text-xs">
+                  🔗 យក Link ណែនាំ
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const ledgerEl = document.getElementById('rewardLedgerContainer');
+      if (ledgerEl) {
+        ledgerEl.innerHTML = appState.rewardLedger.map(tx => `
+          <div class="flex items-center justify-between bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-xs">
+            <div>
+              <p class="font-bold text-slate-900">${tx.recipientName} <span class="font-mono text-[10px] text-slate-500">(${tx.recipientId})</span></p>
+              <p class="text-[11px] text-slate-600">${tx.note}</p>
+            </div>
+            <div class="text-right">
+              <span class="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-1 rounded-lg">+${tx.amount} Coins</span>
+              <p class="text-[10px] text-slate-400 mt-0.5">${tx.time}</p>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      updateOfficialInviteLink(activeMember.id);
+    }
+
+    function getBasePublicPortalUrl() {
+      try {
+        const loc = window.location;
+        if (loc && loc.protocol && loc.protocol.startsWith('http') && loc.host) {
+          return `${loc.origin}${loc.pathname}`;
+        }
+      } catch (e) {}
+      return 'https://msn-business.com.kh/';
+    }
+
+    function buildInviteUrlForMember(memberId) {
+      const refCode = encodeURIComponent(memberId || appState.activeMemberId || 'MSN-1001');
+      return `${getBasePublicPortalUrl()}?ref=${refCode}&join=1`;
+    }
+
+    function updateOfficialInviteLink(forcedMemberId) {
+      const selectEl = document.getElementById('shareReferrerSelect');
+      const memberId = forcedMemberId || (selectEl ? selectEl.value : appState.activeMemberId) || 'MSN-1001';
+      const inviteUrl = buildInviteUrlForMember(memberId);
+
+      const modalInput = document.getElementById('officialInviteUrlInput');
+      if (modalInput) modalInput.value = inviteUrl;
+
+      const inlinePreview = document.getElementById('inlineInviteUrlPreview');
+      if (inlinePreview) inlinePreview.textContent = inviteUrl;
+
+      const postArea = document.getElementById('officialSocialPostText');
+      if (postArea) {
+        postArea.value =
+`🏛️ ក្រុមហ៊ុន មហាសិរីណេតវើក (អឹមអេសអិន) ឯ.ក (MSN Business Platform)
+🎁 ចុះឈ្មោះចូលរួមដោយឥតគិតថ្លៃថ្ងៃនេះ ទទួលបាន 100 MSN-Coins ភ្លាមៗចូលគណនីផ្ទាល់ខ្លួន!
+✅ ណែនាំមិត្តភក្ដិ ១ នាក់ ទទួលបាន +10 MSN-Coins ភ្លាមៗ
+🛒 ទីផ្សារ MSN Marketplaces ទំនិញរាប់លានមុខ & ឱកាសកសាងតម្លៃសេដ្ឋកិច្ចរួមគ្នា
+📞 ទំនាក់ទំនងផ្លូវការ MSN៖ 0883 683 999 / 0883 689 689
+👉 ចុច Link ផ្លូវការខាងក្រោមដើម្បីចូលមើល និងចុះឈ្មោះ៖
+${inviteUrl}`;
+      }
+    }
+
+    function openOfficialShareModal(preferredMemberId) {
+      const modal = document.getElementById('officialShareModal');
+      const selectEl = document.getElementById('shareReferrerSelect');
+      if (!modal || !selectEl) return;
+
+      const targetId = preferredMemberId || appState.activeMemberId || 'MSN-1001';
+      selectEl.innerHTML = appState.members.map(m =>
+        `<option value="${m.id}" ${m.id === targetId ? 'selected' : ''}>${m.id} — ${m.name} (កូដណែនាំ៖ ${m.id})</option>`
+      ).join('');
+
+      updateOfficialInviteLink(targetId);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOfficialShareModal() {
+      const modal = document.getElementById('officialShareModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function copyTextFallback(text) {
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      tempArea.style.position = 'fixed';
+      tempArea.style.left = '-9999px';
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      try {
+        document.execCommand('copy');
+      } catch (e) {}
+      document.body.removeChild(tempArea);
+    }
+
+    function copyOfficialLink(mode) {
+      updateOfficialInviteLink();
+      const urlVal = document.getElementById('officialInviteUrlInput')?.value || buildInviteUrlForMember();
+      const postVal = document.getElementById('officialSocialPostText')?.value || urlVal;
+      const textToCopy = mode === 'post' ? postVal : urlVal;
+
+      copyTextFallback(textToCopy);
+      showToast(
+        mode === 'post' ? '📋 បានចម្លងអត្ថបទផ្សព្វផ្សាយ + Link ផ្លូវការ!' : '📋 បានចម្លង Link ផ្លូវការរួចរាល់!',
+        'លោកអ្នកអាច Paste ផ្ញើចូល Telegram, WhatsApp, Messenger Group ឬ Post លើបណ្ដាញសង្គមបានភ្លាមៗ!'
+      );
+    }
+
+    function shareToSocial(platform) {
+      updateOfficialInviteLink();
+      const urlVal = document.getElementById('officialInviteUrlInput')?.value || buildInviteUrlForMember();
+      const postVal = document.getElementById('officialSocialPostText')?.value || urlVal;
+      copyTextFallback(postVal);
+
+      const encUrl = encodeURIComponent(urlVal);
+      const encText = encodeURIComponent(postVal);
+      let shareTarget = '';
+
+      if (platform === 'telegram') {
+        shareTarget = `https://t.me/share/url?url=${encUrl}&text=${encText}`;
+      } else if (platform === 'whatsapp') {
+        shareTarget = `https://api.whatsapp.com/send?text=${encText}`;
+      } else if (platform === 'messenger') {
+        shareTarget = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`;
+      } else if (platform === 'facebook') {
+        shareTarget = `https://www.facebook.com/sharer/sharer.php?u=${encUrl}&quote=${encText}`;
+      }
+
+      if (shareTarget) {
+        window.open(shareTarget, '_blank', 'noopener,noreferrer');
+      }
+      showToast(`🚀 កំពុងបើក ${platform.toUpperCase()} ដើម្បីចែករំលែក!`, 'អត្ថបទ និង Link ផ្លូវការក៏ត្រូវបានចម្លងទុកក្នុង Clipboard រួចជាស្រេចផងដែរ។');
+    }
+
+    function handleIncomingDeepLinkParams() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const refParam = (params.get('ref') || '').trim().toUpperCase();
+        const joinParam = params.get('join');
+        if (refParam) {
+          const refInput = document.getElementById('regReferrerId');
+          if (refInput) refInput.value = refParam;
+        }
+        if (joinParam === '1' || refParam) {
+          switchTab(5);
+          showToast(
+            '🎁 ស្វាគមន៍មកកាន់ Platform MSN Business!',
+            `អ្នកបានចូលតាម Link ផ្លូវការ${refParam ? ` (កូដណែនាំ៖ ${refParam})` : ''}។ សូមបំពេញឈ្មោះខាងក្រោមដើម្បីទទួលបាន +100 MSN-Coins ភ្លាមៗ!`
+          );
+        }
+      } catch (e) {}
+    }
+
+    // INITIAL BOOT
+    recalculateValuationUI();
+    renderMemberWalletAndLedger();
+    renderMarketplace();
+    renderSopJdList();
+    handleIncomingDeepLinkParams();
+  </script>
+</body>
+</html>
